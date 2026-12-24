@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VIVI — Great Brands</title>
+<title>VIVI — SINSAY, RESERVED, MOHITO, CROPP, HOUSE | Онлайн дэлгүүр</title>
+<meta property="og:site_name" content="VIVI Great Brands">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#141414">
 <meta name="description" content="VIVI онлайн дэлгүүр — SINSAY, RESERVED, MOHITO, CROPP, HOUSE болон бусад брэндийн хувцас, гутал, гэр ахуй, хичээлийн хэрэглэл.">
 <style>
 :root{
@@ -290,26 +293,98 @@ footer a:hover{color:var(--ink)}
 .fclose{display:none;justify-content:space-between;align-items:center;margin-bottom:8px}
 .fapply{display:none}
 @media (max-width:1000px){.fapply{display:block;position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}}
+
+/* ===== 25.1: нүүр баннер, дээд мөр, доод цэс, хайлтын санал, барааны доод самбар ===== */
+.promo{display:flex;align-items:center;gap:10px;background:var(--sale);color:#fff;border-radius:10px;padding:11px 16px;margin:16px 0 0;font-weight:600;font-size:14px}
+.hgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:205px 205px;gap:10px;margin:14px 0 14px}
+.hgrid.n1{grid-template-columns:1fr}.hgrid.n2{grid-template-columns:1.3fr 1fr}.hgrid.n3{grid-template-columns:1.3fr 1fr}
+.ht{position:relative;border-radius:12px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;isolation:isolate}
+.ht.big{grid-row:1/3}.hgrid.n2 .ht.mid,.hgrid.n4 .ht.mid{grid-row:1/3}
+.ht img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .5s}
+.ht:hover img{transform:scale(1.03)}
+.ht .hemo{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;opacity:.5;z-index:-1}
+.ht .ov{width:100%;padding:18px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.ht .ov b{display:block;font-size:22px;font-weight:800;letter-spacing:.02em;line-height:1.15}
+.ht .ov span{font-size:13px;opacity:.9}
+.ht.big .ov b{font-size:30px}
+.chiprow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:4px 0 28px;padding-bottom:2px}
+.chiprow::-webkit-scrollbar{display:none}
+.chiprow a{flex:0 0 auto;border:1px solid var(--line);border-radius:22px;padding:8px 14px;font-size:14px;font-weight:500;background:#fff;white-space:nowrap}
+.chiprow a.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chiprow a.red{background:var(--sale);border-color:var(--sale)}
+.brands{display:flex;flex-wrap:wrap;gap:10px}
+.brands a{border:1px solid var(--line);border-radius:10px;padding:14px 20px;font-weight:800;letter-spacing:.1em;font-size:15px;background:#fff}
+.brands a:hover{border-color:var(--ink)}
+.catlist a{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.catlist a .n{margin-left:auto;color:var(--ink3);font-size:13px}
+.help{display:flex;gap:8px 14px;align-items:center;background:var(--soft);border-radius:10px;padding:12px 14px;font-size:13.5px;margin-top:18px;flex-wrap:wrap}
+.help a{font-weight:600}
+.share{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.share button,.share a{border:1px solid var(--line);border-radius:18px;padding:6px 12px;font-size:13px;background:#fff}
+.search{position:relative}
+.sugg{position:absolute;left:0;right:0;top:46px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.13);z-index:55;max-height:min(70vh,560px);overflow:auto;padding:6px 0}
+.sugg h5{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);padding:8px 14px 4px;font-weight:600}
+.sugg a{display:flex;align-items:center;gap:10px;padding:7px 14px;font-size:14px;line-height:1.3}
+.sugg a:hover,.sugg a.act{background:var(--soft)}
+.sugg .th{width:36px;height:46px;border-radius:6px;overflow:hidden;flex:0 0 36px;background:var(--soft);display:grid;place-items:center;font-size:18px}
+.sugg .th img{width:100%;height:100%;object-fit:cover}
+.sugg .pp2{margin-left:auto;font-weight:600;font-size:13px;white-space:nowrap;padding-left:8px}
+.sugg .all{justify-content:center;font-weight:600;border-top:1px solid var(--line);margin-top:4px;padding:11px 14px}
+.bnav{display:none}
+.pbar{display:none}
+.om{display:none}
+.add2{font-size:13px;text-decoration:underline;color:var(--ink2);margin:-4px 0 12px;display:inline-block}
+@media (max-width:640px){
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:46;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
+  .bnav a,.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:var(--ink2);padding:5px 0 3px;position:relative}
+  .bnav .on{color:var(--ink);font-weight:700}
+  .bnav .badge{top:0;right:calc(50% - 22px)}
+  .hdesk{display:none!important}
+  .burger{display:none!important}
+  .hgrid,.hgrid.n2,.hgrid.n3,.hgrid.n4{grid-template-columns:1fr 1fr;grid-template-rows:250px 150px}
+  .hgrid.n1{grid-template-rows:250px}
+  .ht.big{grid-column:1/3;grid-row:auto!important}
+  .ht.mid{grid-row:auto!important}
+  .hgrid.n4 .ht.s2{display:none}
+  .ht.big .ov b{font-size:26px}.ht .ov b{font-size:17px}
+  .promo{margin-top:10px}
+  .toast{bottom:84px}
+  .pbar{display:flex;position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:45;background:#fff;border-top:1px solid var(--line);padding:9px 14px;align-items:center;gap:12px;transform:translateY(140%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+  .pbar.on{transform:none;visibility:visible}
+  .pbar .t{flex:1;min-width:0}
+  .pbar .t b{display:block;font-size:16px}
+  .pbar .t span{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .pbar .btn{height:44px;padding:0 18px}
+  .search.on{position:absolute;left:14px;right:14px;top:9px;z-index:60;background:#fff;max-width:none}
+  .search.on input{height:40px}
+  .sugg{position:absolute;left:-8px;right:-8px;top:46px;max-height:calc(100vh - 190px)}
+  .strip .hm{display:none}
+  .strip .om{display:inline}
+  .fapply{bottom:calc(62px + env(safe-area-inset-bottom))!important}
+  .flt.on{padding-bottom:160px}
+}
 </style>
 </head>
 <body>
 
 <div id="demoBar" class="demo hide">Туршилтын хувилбар — бараа, үлдэгдэл нь жишээ өгөгдөл. Захиалга жинхэнээр илгээгдэхгүй.</div>
-<div class="strip" id="strip">Улаанбаатар хотод хүргэлт <b>8 000 ₮</b>-өөс · Захиалга 24/7 · Лавлах <b>7705-1818</b></div>
+<div class="strip" id="strip"><span class="hm">Улаанбаатар хотод хүргэлт</span><span class="om">Хүргэлт</span> <b>8 000 ₮</b>-өөс<span class="hm"> · 48 цагт</span> · Лавлах <b>7705-1818</b></div>
 
 <header class="top">
   <div class="wrap">
     <div class="hrow">
       <button class="hic burger" id="bBurger" aria-label="Цэс"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h16M3 11h16M3 16h16"/></svg></button>
-      <a href="#/" class="logo">VIVI<small>GREAT BRANDS</small></a>
+      <a href="#/" class="logo" aria-label="VIVI нүүр">VIVI<small>GREAT BRANDS</small></a>
       <div class="search" id="srch">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5.5"/><path d="M11 11l4 4"/></svg>
-        <input id="q" type="search" placeholder="Бараа, брэнд, ангиллаар хайх" autocomplete="off">
+        <input id="q" type="search" placeholder="Бүтээгдэхүүн, ангилал, брэнд хайх…" autocomplete="off" enterkeyhint="search" aria-label="Хайх">
+        <div class="sugg hide" id="sugg"></div>
       </div>
       <div class="hicons">
         <button class="hic msearch" id="bSearch" aria-label="Хайх"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6.5"/><path d="M14 14l5 5"/></svg></button>
-        <a class="hic" href="#/track" aria-label="Захиалга шалгах" title="Захиалга шалгах"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h11v9H3zM14 9h3l3 3v3h-6"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/></svg></a>
-        <a class="hic" href="#/saved" aria-label="Хадгалсан"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10.5 18s-7-4.3-7-9.3A3.9 3.9 0 0 1 10.5 6a3.9 3.9 0 0 1 7 2.7c0 5-7 9.3-7 9.3z"/></svg><span class="badge hide" id="nSaved">0</span></a>
+        <a class="hic hdesk" href="#/track" aria-label="Захиалга шалгах" title="Захиалга шалгах"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h11v9H3zM14 9h3l3 3v3h-6"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/></svg></a>
+        <a class="hic hdesk" href="#/saved" aria-label="Хадгалсан"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10.5 18s-7-4.3-7-9.3A3.9 3.9 0 0 1 10.5 6a3.9 3.9 0 0 1 7 2.7c0 5-7 9.3-7 9.3z"/></svg><span class="badge hide" id="nSaved">0</span></a>
         <button class="hic" id="bCart" aria-label="Сагс"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h13l-1 11H5z"/><path d="M7.5 7a3 3 0 0 1 6 0"/></svg><span class="badge hide" id="nCart">0</span></button>
       </div>
     </div>
@@ -327,9 +402,9 @@ footer a:hover{color:var(--ink)}
         <p class="muted small" style="margin-top:12px">Дуудлагын төв: <b>7705-1818</b><br>Өдөр бүр 9:00–18:00<br>info@vivi.mn</p>
         <div class="soc"><a href="https://www.facebook.com/ViviGreatBrands" target="_blank" rel="noopener">f</a><a href="https://www.instagram.com/vivi.great.brands/" target="_blank" rel="noopener">ig</a></div>
       </div>
-      <div><h4>Мэдээлэл</h4><a href="#/info/about">Бидний тухай</a><a href="#/info/stores">Салбарын хаяг байршил</a><a href="#/brands">Брендүүд</a></div>
+      <div><h4>Мэдээлэл</h4><a href="#/info/about">Бидний тухай</a><a href="#/info/stores">Салбарын хаяг байршил</a><a href="#/brands">Брендүүд</a><a href="#/giftcard">Бэлгийн карт</a></div>
       <div><h4>Үйлчилгээ</h4><a href="#/info/delivery">Хүргэлт, буцаалтын нөхцөл</a><a href="#/info/terms">Үйлчилгээний нөхцөл</a><a href="#/info/privacy">Нууцлалын баталгаа</a></div>
-      <div><h4>Тусламж</h4><a href="#/track">Захиалга шалгах</a><a href="#/giftcard">Бэлгийн карт</a><a href="#/info/howto">Онлайн захиалга хийх заавар</a></div>
+      <div><h4>Тусламж</h4><a href="#/track">Захиалга шалгах</a><a href="#/info/faq">Түгээмэл асуулт</a><a href="#/info/howto">Онлайн захиалга хийх заавар</a><a href="https://m.me/ViviGreatBrands" target="_blank" rel="noopener">Messenger-ээр бичих</a><p class="muted xs" style="margin-top:10px">Төлбөр: QPay · Дансаар шилжүүлэх</p></div>
     </div>
     <div class="copy"><span>© <span id="yr"></span> Вивекавикториа ХХК</span><span>VIVI</span></div>
   </div>
@@ -343,6 +418,14 @@ footer a:hover{color:var(--ink)}
 </aside>
 <aside class="mnav" id="mnav"></aside>
 <div class="toast" id="toast"></div>
+<div class="pbar" id="pbar"><div class="t"><b id="pbP"></b><span id="pbN"></span></div><button class="btn" id="pbB">Сагсанд нэмэх</button></div>
+<nav class="bnav" id="bnav" aria-label="Үндсэн цэс">
+  <a href="#/" data-k=""><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10l8-6 8 6v9H3z"/><path d="M9 19v-5h4v5"/></svg>Нүүр</a>
+  <a href="#/cats" data-k="cats"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="12" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="12" width="7" height="7" rx="1.5"/><rect x="12" y="12" width="7" height="7" rx="1.5"/></svg>Ангилал</a>
+  <button id="bnSearch" type="button"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5 5"/></svg>Хайх</button>
+  <a href="#/saved" data-k="saved"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 19s-7.5-4.6-7.5-10A4.1 4.1 0 0 1 11 6.3a4.1 4.1 0 0 1 7.5 2.7c0 5.4-7.5 10-7.5 10z"/></svg>Хадгалсан<span class="badge hide" data-badge="saved">0</span></a>
+  <button id="bnCart" type="button"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4.5 7.5h13l-1 11.5h-11z"/><path d="M8 7.5a3 3 0 0 1 6 0"/></svg>Сагс<span class="badge hide" data-badge="cart">0</span></button>
+</nav>
 
 <script>
 "use strict";
@@ -369,7 +452,8 @@ const CONFIG = {
   ],
   zoneDesc: {"А бүс":"Хотын төв хэсэг","Б бүс":"Хотын захын хорооллууд","Алслагдсан бүс":"Алслагдсан дүүрэг, хороолол"},
   districts: ["Баянгол","Баянзүрх","Сонгинохайрхан","Сүхбаатар","Хан-Уул","Чингэлтэй","Налайх","Багануур","Багахангай"],
-  bank: {name:"Хаан банк", acc:"—", holder:"Вивекавикториа ХХК"} // ← данс оруулна
+  bank: {name:"Хаан банк", acc:"—", holder:"Вивекавикториа ХХК"}, // ← данс оруулна
+  addr: {dragon:"", niislel:""} // ← салбарын хаяг, цагийн хуваарь оруулна
 };
 
 const CATS = [
@@ -474,7 +558,7 @@ async function loadCatalog(){
   if(cat.zones && cat.zones.length) DATA.zones = cat.zones.map((z,i)=>({id:String(i), name:z.n, fee:z.p, desc:CONFIG.zoneDesc[z.n]||""}));
   DATA.byM = new Map(DATA.items.map(x=>[x.m,x]));
   $("demoBar").classList.toggle("hide", DATA.mode==="live");
-  $("strip").innerHTML = 'Улаанбаатар хотод хүргэлт <b>'+money(Math.min(...DATA.zones.map(z=>z.fee)))+'</b>-өөс · Захиалга 24/7 · Лавлах <b>'+esc(CONFIG.phone)+'</b>';
+  $("strip").innerHTML = '<span class="hm">Улаанбаатар хотод хүргэлт</span><span class="om">Хүргэлт</span> <b>'+money(Math.min(...DATA.zones.map(z=>z.fee)))+'</b>-өөс<span class="hm"> · 48 цагт</span> · Лавлах <b>'+esc(CONFIG.phone)+'</b>';
 }
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 async function loadFirebase(){
@@ -499,6 +583,8 @@ function drawBadges(){
   const n = CART.reduce((a,x)=>a+x.qty,0);
   $("nCart").textContent=n; $("nCart").classList.toggle("hide",!n);
   $("nSaved").textContent=SAVED.length; $("nSaved").classList.toggle("hide",!SAVED.length);
+  document.querySelectorAll('[data-badge="cart"]').forEach(e=>{e.textContent=n;e.classList.toggle("hide",!n)});
+  document.querySelectorAll('[data-badge="saved"]').forEach(e=>{e.textContent=SAVED.length;e.classList.toggle("hide",!SAVED.length)});
 }
 
 /* ---------------------------- promotions ----------------------------
@@ -565,7 +651,7 @@ function lineBadges(l){
   let b="";
   if(l.free) b+='<span class="tag r" style="display:inline-block;margin:4px 4px 0 0">'+esc(l.promoName)+' · '+l.free+' ш үнэгүй</span>';
   if(l.same) b+='<span class="tag r" style="display:inline-block;margin:4px 4px 0 0">−'+l.samePct+'% · '+l.same+' ш</span>';
-  if(l.pu!=null) b+='<span class="tag r" style="display:inline-block;margin:4px 4px 0 0">'+esc(l.ptxt)+' · '+esc(l.promoName)+'</span>';
+  if(l.pu!=null) b+='<span class="tag r" style="display:inline-block;margin:4px 4px 0 0">'+(String(l.promoName).includes(l.ptxt)?esc(l.promoName):esc(l.ptxt)+' · '+esc(l.promoName))+'</span>';
   if(l.gift) b+='<span class="tag r" style="display:inline-block;margin:4px 4px 0 0">Бэлэг · '+esc(l.promoName)+'</span>';
   return b;
 }
@@ -602,18 +688,6 @@ const catsWith = ()=>CATS.filter(c=>DATA.items.some(x=>x.c===c.id&&stockOf(x)>0)
 
 /* 24.53: зурагтай бараа эхэнд */
 const hasImg=x=>x&&x.img&&x.img.length?1:0, imgFirst=f=>(a,b)=>(hasImg(b)-hasImg(a))||f(a,b);
-function vHome(){
-  const L=DATA.items.filter(x=>stockOf(x)>0);
-  const nw=L.filter(x=>x.nw).sort(imgFirst((a,b)=>(b.at||"")<(a.at||"")?-1:1)).slice(0,12);
-  const sale=L.map(x=>[x,unitInfo(x)]).filter(([x,u])=>u.pair||pct(u.old,u.price)>=25).sort((a,b)=>(hasImg(b[0])-hasImg(a[0]))||pct(b[1].old,b[1].price)-pct(a[1].old,a[1].price)).slice(0,12).map(a=>a[0]);
-  const rec=RECENT.map(m=>DATA.byM.get(m)).filter(Boolean).slice(0,8);
-  const row=(t,h,arr)=>arr.length?'<section class="sec"><div class="sech"><h2>'+t+'</h2><a href="'+h+'">Бүгдийг үзэх</a></div><div class="row">'+arr.map(cardHtml).join("")+'</div></section>':"";
-  const act=DATA.promos.filter(promoOn);
-  return '<section class="hero"><div class="in"><div class="k">'+(act.length?esc(act.map(p=>p.name).join(" · ")):"Өвлийн цуглуулга")+'</div><h1>Дэлхийн брэндүүд — нэг дор</h1><p>SINSAY, RESERVED, MOHITO, CROPP, HOUSE — шинэ загварууд долоо хоног бүр ирж байна.</p><a class="btn light" href="'+(act.length?"#/sale":"#/new")+'">'+(act.length?"Урамшуулалтай бараа":"Шинэ бараа үзэх")+'</a></div><div class="dots"><i class="on"></i><i></i><i></i></div></section>'+
-    '<div class="cats">'+catsWith().map(c=>'<a class="cat" href="#/c/'+c.id+'"><span class="ic">'+c.ic+'</span><b>'+c.name+'</b></a>').join("")+'</div>'+
-    row("Шинээр ирсэн","#/new",nw)+row("Онцгой хямдрал","#/sale",sale)+row("Саяхан үзсэн","#/saved",rec);
-}
-
 /* listing with filters */
 let LF={brands:[],sizes:[],min:"",max:"",sort:"new",stock:true};
 function vList(title, base, crumb){
@@ -644,7 +718,8 @@ function vList(title, base, crumb){
     grid(L)+'</div></div>';
 }
 function bindList(){
-  if($("more"))$("more").onclick=()=>{LIMIT.n+=48;route(true)};
+  if($("more")){$("more").onclick=()=>{LIMIT.n+=48;route(true)};
+    if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();LIMIT.n+=48;route(true)}},{rootMargin:"700px"});io.observe($("more"))}}
   const s=$("fSort"); if(!s) return; s.value=LF.sort; s.onchange=()=>{LF.sort=s.value;route()};
   document.querySelectorAll("[data-fb]").forEach(e=>e.onchange=()=>{const b=e.dataset.fb;LF.brands=e.checked?[...LF.brands,b]:LF.brands.filter(x=>x!==b);route(true)});
   document.querySelectorAll("[data-fs]").forEach(e=>e.onclick=()=>{const v=e.dataset.fs;LF.sizes=LF.sizes.includes(v)?LF.sizes.filter(x=>x!==v):[...LF.sizes,v];route(true)});
@@ -677,10 +752,11 @@ function vProduct(m){
       '<div class="sizes">'+it.sz.map(s=>'<button class="sz'+(s[2]<=0?' out':'')+(PSEL===s[1]?' on':'')+'" data-sz="'+esc(s[1])+'"'+(s[2]<=0?' disabled':'')+'>'+esc(s[0])+'</button>').join("")+'</div>')+
     '<div class="stk" id="pStk"></div>'+
     '<div class="acts"><button class="btn" id="pAdd">Сагсанд нэмэх</button><button class="btn ghost sq heart'+(SAVED.includes(m)?' on':'')+'" data-save="'+esc(m)+'" aria-label="Хадгалах" style="position:static;width:50px;height:46px"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 17s-7-4.2-7-9A3.8 3.8 0 0 1 10 5.6 3.8 3.8 0 0 1 17 8c0 4.8-7 9-7 9z"/></svg></button></div>'+
-    '<div class="perks"><div class="perk"><span>🚚</span>Улаанбаатарт хүргэлт '+money(Math.min(...DATA.zones.map(z=>z.fee)))+'-өөс</div><div class="perk"><span>↩︎</span>Хүргэлт, буцаалтын нөхцөл <a href="#/info/delivery" style="text-decoration:underline">үзэх</a></div></div>'+
+    '<div class="perks"><div class="perk"><span>🚚</span>Улаанбаатарт 48 цагт хүргэнэ · '+money(Math.min(...DATA.zones.map(z=>z.fee)))+'-өөс</div><div class="perk"><span>↩︎</span>48 цагт буцаах, солих · <a href="#/info/delivery" style="text-decoration:underline">нөхцөл</a></div></div>'+
+    '<div class="share"><button type="button" id="pShare">↗ Хуваалцах</button><a href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.origin+location.pathname+'?p='+encodeURIComponent(m))+'" target="_blank" rel="noopener">Facebook</a></div>'+
     '<div class="pmeta"><details open><summary>Тайлбар</summary><p>'+esc(it.d||"Тайлбар удахгүй нэмэгдэнэ.")+'</p></details>'+
     '<details><summary>Барааны мэдээлэл</summary><ul><li>Брэнд: '+esc(it.b)+'</li><li>Модель: '+esc(it.mo||it.m)+'</li>'+(cat?'<li>Ангилал: '+cat.name+'</li>':'')+'</ul></details>'+
-    '<details><summary>Хүргэлт ба буцаалт</summary><p>'+DATA.zones.map(z=>esc(z.name)+' — '+money(z.fee)).join(" · ")+'. Буцаалтын нөхцөлийг <a href="#/info/delivery" style="text-decoration:underline">эндээс</a> үзнэ үү.</p></details></div>'+
+    '<details><summary>Хүргэлт ба буцаалт</summary><p>Улаанбаатарт 48 цагийн дотор, орон нутагт 3–5 хоногт хүргэнэ. '+DATA.zones.map(z=>esc(z.name)+' — '+money(z.fee)).join(" · ")+'. Буцаалт, солилт: Улаанбаатарт 48 цаг, орон нутагт 7 хоногийн дотор — <a href="#/info/delivery" style="text-decoration:underline">дэлгэрэнгүй</a>.</p></details></div>'+helpHtml()+
   '</div></div>'+
   (sim.length?'<section class="sec"><div class="sech"><h2>Төстэй бараа</h2></div><div class="row">'+sim.map(cardHtml).join("")+'</div></section>':'');
 }
@@ -695,7 +771,7 @@ function bindProduct(m){
     else if(s[2]<=2) e.innerHTML='<span style="color:var(--warn)">● Сүүлийн '+s[2]+' ширхэг</span>';
     else e.innerHTML='<span style="color:var(--ok)">● Бэлэн байгаа</span>';
     $("pAdd").disabled=!stockOf(it);
-    $("pAdd").textContent=stockOf(it)?"Сагсанд нэмэх":"Дууссан";};
+    $("pAdd").textContent=stockOf(it)?"Сагсанд нэмэх":"Дууссан";if(pbarFor.upd)pbarFor.upd();};
   document.querySelectorAll("[data-sz]").forEach(b=>b.onclick=()=>{PSEL=b.dataset.sz;document.querySelectorAll("[data-sz]").forEach(x=>x.classList.toggle("on",x===b));draw()});
   $("pAdd").onclick=()=>{
     if(!PSEL){toast("Хэмжээгээ сонгоно уу");return}
@@ -705,7 +781,8 @@ function bindProduct(m){
     else CART.push({m,code:PSEL,size:s[0],qty:1});
     saveCart(); openCart();
   };
-  draw();
+  if($("pShare"))$("pShare").onclick=()=>shareIt(it);
+  pbarFor.upd=null; draw(); pbarFor(it);
 }
 
 function vSaved(){
@@ -726,7 +803,7 @@ function closeAll(){["drawer","scrim","mnav"].forEach(i=>$(i).classList.remove("
 function drawCart(){
   const T=totals(0);
   $("dCnt").textContent=T.L.length?"("+CART.reduce((a,x)=>a+x.qty,0)+")":"";
-  if(!T.L.length){$("dBody").innerHTML='<div class="empty">Таны сагс хоосон байна.</div>';$("dFoot").innerHTML='<a class="btn block" href="#/new">Дэлгүүр хэсэх</a>';return}
+  if(!T.L.length){$("dBody").innerHTML='<div class="empty">Таны сагс хоосон байна.</div>';$("dFoot").innerHTML='<a class="btn block" href="#/new">Дэлгүүр хэсэх</a>';fixLinks($("drawer"));return}
   $("dBody").innerHTML=T.L.map((l,i)=>'<div class="ci"><a href="#/p/'+encodeURIComponent(l.it.m)+'">'+phHtml(l.it)+'</a><div class="t"><div class="br">'+esc(l.it.b)+'</div>'+esc(l.it.n)+
     (l.size!=="—"?'<div class="muted xs">Хэмжээ: '+esc(l.size)+'</div>':'')+
     '<div class="pr" style="margin-top:4px"><b>'+money(l.total)+'</b>'+(Math.max(l.base,l.price)*l.qty>l.total?'<s>'+money(Math.max(l.base,l.price)*l.qty)+'</s>':'')+'</div>'+lineBadges(l)+
@@ -734,6 +811,7 @@ function drawCart(){
     '<div><span class="qty"><button data-q="'+i+'|-1">−</button><span>'+l.c.qty+'</span><button data-q="'+i+'|1">+</button></span><button class="rm" data-rmc="'+i+'">Хасах</button></div></div></div>').join("");
   $("dFoot").innerHTML='<div class="sum t"><span>Барааны дүн</span><span>'+money(T.sub)+'</span></div>'+(T.saved>0?'<div class="sale xs">Та '+money(T.saved)+' хэмнэлээ</div>':'')+'<div class="muted xs" style="margin:4px 0 12px">Хүргэлтийн төлбөр дараагийн алхамд нэмэгдэнэ</div>'+
     '<a class="btn block" href="#/checkout">Захиалга баталгаажуулах</a>';
+  fixLinks($("drawer"));
   document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const [i,d]=b.dataset.q.split("|").map(Number),l=T.L[i];const n=l.c.qty+d;
     if(n<1)return; if(d>0&&n>l.avail){toast("Үлдэгдэл хүрэлцэхгүй байна");return} l.c.qty=n;saveCart();drawCart()});
   document.querySelectorAll("[data-rmc]").forEach(b=>b.onclick=()=>{const l=T.L[+b.dataset.rmc];CART=CART.filter(c=>c!==l.c);saveCart();drawCart()});
@@ -749,18 +827,19 @@ function vCheckout(){
   const f=(id,lbl,attr)=>'<div class="fld" id="w_'+id+'"><label for="c_'+id+'">'+lbl+'</label><input id="c_'+id+'" value="'+esc(CO[id])+'" '+(attr||"")+'><div class="em"></div></div>';
   return '<div class="crumbs"><a href="#/">Нүүр</a> / Захиалга</div><div class="lh"><h1>Захиалга баталгаажуулах</h1></div>'+
   '<div class="co"><div>'+
-    '<div class="box"><h3><i>1</i>Хүлээн авагч</h3><div class="fr">'+f("name","Нэр *",'autocomplete="name"')+f("phone","Утасны дугаар *",'inputmode="tel" autocomplete="tel" maxlength="8" placeholder="8 оронтой"')+'</div>'+f("phone2","Нэмэлт утас",'inputmode="tel" maxlength="8"')+'</div>'+
+    '<div class="box"><h3><i>1</i>Хүлээн авагч</h3><div class="fr">'+f("name","Нэр *",'autocomplete="name"')+f("phone","Утасны дугаар *",'inputmode="tel" autocomplete="tel" maxlength="8" placeholder="8 оронтой"')+'</div>'+
+      (CO.phone2?f("phone2","Нэмэлт утас",'inputmode="tel" maxlength="8"'):'<a href="javascript:void 0" class="add2" id="addP2">+ Нэмэлт утас нэмэх</a><div id="p2box"></div>')+'</div>'+
     '<div class="box"><h3><i>2</i>Хүргэлтийн хаяг</h3><div class="fr">'+
       '<div class="fld" id="w_district"><label for="c_district">Дүүрэг *</label><select id="c_district"><option value="">Сонгох</option>'+CONFIG.districts.map(d=>'<option'+(CO.district===d?' selected':'')+'>'+d+'</option>').join("")+'</select><div class="em"></div></div>'+
       f("khoroo","Хороо *",'inputmode="numeric" placeholder="жишээ: 3"')+'</div>'+
       '<div class="fld" id="w_addr"><label for="c_addr">Дэлгэрэнгүй хаяг *</label><textarea id="c_addr" placeholder="Хороолол, байр, орц, давхар, тоот">'+esc(CO.addr)+'</textarea><div class="em"></div></div>'+
       '<div class="fld"><label for="c_note">Нэмэлт тайлбар</label><input id="c_note" value="'+esc(CO.note)+'" placeholder="Хүргэлтийн цаг, кодтой хаалга г.м."></div>'+
-      '<div class="lbl" style="margin-top:6px">Хүргэлтийн бүс</div>'+
+      '<div class="lbl" style="margin-top:6px"><span>Хүргэлтийн бүс</span><span class="muted" style="font-weight:400">Улаанбаатарт 48 цагт</span></div>'+
       DATA.zones.map(z=>'<label class="opt'+(CO.zone===z.id?' on':'')+'"><input type="radio" name="zone" value="'+z.id+'"'+(CO.zone===z.id?' checked':'')+'><span class="d"><b>'+esc(z.name)+'</b><span>'+esc(z.desc||"")+'</span></span><span class="p">'+money(z.fee)+'</span></label>').join("")+
     '</div>'+
     '<div class="box"><h3><i>3</i>Төлбөрийн хэлбэр</h3>'+
       [["qpay","QPay","Банкны апп-аар QR уншуулж төлнө"],["transfer","Дансаар шилжүүлэх","Захиалгын дугаарыг гүйлгээний утгад бичнэ"]].map(p=>'<label class="opt'+(CO.pay===p[0]?' on':'')+'"><input type="radio" name="pay" value="'+p[0]+'"'+(CO.pay===p[0]?' checked':'')+'><span class="d"><b>'+p[1]+'</b><span>'+p[2]+'</span></span></label>').join("")+
-      '<div class="note">Төлбөр баталгаажсаны дараа захиалгыг бэлтгэж хүргэлтэд гаргана. НӨАТ-ын баримт шаардлагатай бол хүргэлтийн ажилтанд хэлнэ үү.</div>'+
+      '<div class="note">Төлбөр баталгаажсаны дараа захиалгыг бэлтгэж хүргэлтэд гаргана. Төлбөр 24 цагийн дотор ороогүй захиалга цуцлагдана. НӨАТ-ын баримт шаардлагатай бол хүргэлтийн ажилтанд хэлнэ үү.</div>'+
     '</div>'+
   '</div><div><div class="box osum" style="position:sticky;top:124px"><h3>Таны захиалга</h3>'+
     T.L.map(l=>'<div class="ci">'+phHtml(l.it)+'<div class="t"><div class="br">'+esc(l.it.b)+'</div>'+esc(l.it.n)+'<div class="muted xs">'+(l.size!=="—"?esc(l.size)+' · ':'')+l.c.qty+' ш</div>'+lineBadges(l)+'</div><b class="small">'+money(l.total)+'</b></div>').join("")+
@@ -771,12 +850,13 @@ function vCheckout(){
     '<div class="sum t" style="border-top:1px solid var(--line);margin-top:8px;padding-top:12px"><span>Нийт төлөх</span><span>'+money(T.total)+'</span></div>'+
     (T.saved>0?'<div class="sale small" style="margin-top:6px">Та хямдралаар '+money(T.saved)+' хэмнэлээ</div>':'')+
     '<button class="btn block" id="coGo" style="margin-top:14px">Захиалах</button>'+
-    '<div class="muted xs" style="margin-top:10px;text-align:center">«Захиалах» дарснаар <a href="#/info/terms" style="text-decoration:underline">үйлчилгээний нөхцөл</a>-ийг зөвшөөрнө.</div>'+
+    '<div class="muted xs" style="margin-top:10px;text-align:center">«Захиалах» дарснаар <a href="#/info/terms" style="text-decoration:underline">үйлчилгээний нөхцөл</a>-ийг зөвшөөрнө.</div>'+helpHtml()+
   '</div></div></div>';
 }
 const CO_KEYS=["name","phone","phone2","district","khoroo","addr","note","voucher"];
 function bindCheckout(){
   if(!$("coGo")) return;
+  if($("addP2"))$("addP2").onclick=()=>{$("addP2").remove();$("p2box").outerHTML='<div class="fld" id="w_phone2"><label for="c_phone2">Нэмэлт утас</label><input id="c_phone2" inputmode="tel" maxlength="8"><div class="em"></div></div>';$("c_phone2").focus()};
   const keep=()=>{CO_KEYS.forEach(k=>{const e=$("c_"+k);if(e)CO[k]=e.value.trim()});store.set("co",CO)};
   document.querySelectorAll('input[name=zone],input[name=pay]').forEach(r=>r.onchange=()=>{keep();CO[r.name]=r.value;store.set("co",CO);route(true)});
   document.querySelectorAll(".fld input,.fld select,.fld textarea").forEach(e=>e.onchange=keep);
@@ -817,7 +897,7 @@ async function submitOrder(){
     }
     const mine=store.get("orders",[]);mine.unshift({id,created:at,total:T.total,pay:CO.pay,status:"new",qty:order.items.reduce((a,x)=>a+x.qty,0),phone:CO.phone,name:CO.name,addrLine:CO.district+", "+CO.khoroo+"-р хороо, "+CO.addr,zoneName:zone.name,fee:zone.fee});store.set("orders",mine.slice(0,30));
     CART=[];CO.voucher="";store.set("co",CO);saveCart();
-    location.hash="#/order/"+id;
+    go("#/order/"+id);
   }catch(e){console.error(e);$("coGo").disabled=false;$("coGo").textContent="Захиалах";toast("Илгээгдсэнгүй, дахин оролдоно уу");}
 }
 
@@ -854,21 +934,195 @@ function bindTrack(){
 
 /* ------------------------------ info ------------------------------ */
 const INFO={
-  about:["Бидний тухай",'<p>VIVI бол Польшийн LPP группийн SINSAY, RESERVED, MOHITO, CROPP, HOUSE брэндүүдийг Монголд хүргэдэг олон салбартай худалдааны сүлжээ юм.</p><p>Бид дэлхийн брэндийн хувцас, гутал, гэр ахуйн бараа, хичээлийн хэрэглэлийг боломжийн үнээр санал болгодог.</p>'],
-  stores:["Салбарын хаяг байршил",'<div class="stores"><div class="store"><b>Food City</b><p class="muted small">Хаяг оруулна · 10:00–21:00</p></div><div class="store"><b>Драгон</b><p class="muted small">Хаяг оруулна · 10:00–21:00</p></div><div class="store"><b>Нийслэл</b><p class="muted small">Хаяг оруулна · 10:00–21:00</p></div></div>'],
-  delivery:["Хүргэлт, буцаалтын нөхцөл",'<h3>Хүргэлт</h3><ul>{{ZONES}}</ul><p>Хүргэлтийн хугацаа, бүсийн хил хязгаарын дэлгэрэнгүйг энд оруулна.</p><h3>Буцаалт, солилт</h3><p>Буцаалтын хугацаа, нөхцөлийг энд оруулна. Буцаалт хийхэд захиалгын дугаар, утас, банкны дансны мэдээлэл шаардлагатай.</p>'],
-  terms:["Үйлчилгээний нөхцөл",'<p>Үйлчилгээний нөхцөлийн текстийг энд оруулна.</p>'],
-  privacy:["Нууцлалын баталгаа",'<p>Нууцлалын бодлогын текстийг энд оруулна.</p>'],
-  howto:["Онлайн захиалга хийх заавар",'<ol style="padding-left:20px;color:var(--ink2)"><li>Бараагаа сонгож хэмжээгээ тодорхойлно.</li><li>«Сагсанд нэмэх» товч дарна.</li><li>Сагс → «Захиалга баталгаажуулах».</li><li>Хүлээн авагч, хаяг, хүргэлтийн бүсээ оруулна.</li><li>QPay эсвэл дансаар төлбөрөө төлнө.</li><li>«Захиалга шалгах» хэсгээс төлвөө харна.</li></ol>'],
-  sizes:["Хэмжээний заавар",'<p>Брэнд тус бүрийн хэмжээний хүснэгтийг энд оруулна.</p>']
+  about:["Бидний тухай",
+    '<p><b>VIVI Great Brands</b> (Вивекавикториа ХХК) нь Европын брэндийн барааг Монголын хэрэглэгчдэд хямд үнээр хүргэдэг худалдааны сүлжээ юм.</p>'+
+    '<p>Манай дэлгүүрүүдэд Польшийн LPP группийн <b>SINSAY, RESERVED, MOHITO, CROPP, HOUSE</b> брэндийн эмэгтэй, эрэгтэй, хүүхдийн хувцас, гутал, аксессуар, гэр ахуйн бараа, мөн хичээлийн хэрэглэл, тоглоом зарагддаг.</p>'+
+    '<p>Шинэ бараа тогтмол ирдэг тул шинэ загваруудаа <a href="#/new" style="text-decoration:underline">«Шинээр ирсэн»</a> хэсгээс, хямдралтай барааг <a href="#/sale" style="text-decoration:underline">«Онцгой хямдрал»</a> хэсгээс хараарай.</p>'],
+  stores:["Салбарын хаяг байршил",
+    '<div class="stores">'+
+    '<div class="store"><b>VIVI · Food City</b><p class="muted small">Хан-Уул дүүрэг, Food City худалдааны төв</p><p class="small">Онлайн захиалгын буцаалт, солилт энд хийгдэнэ.</p></div>'+
+    '<div class="store"><b>VIVI · Драгон</b><p class="muted small">{{ADDR_DRAGON}}</p></div>'+
+    '<div class="store"><b>VIVI · Нийслэл</b><p class="muted small">{{ADDR_NIISLEL}}</p></div>'+
+    '</div><p class="small" style="margin-top:14px">Лавлах утас: <b>7705-1818</b> (өдөр бүр 9:00–18:00)</p>'],
+  delivery:["Хүргэлт, буцаалтын нөхцөл",
+    '<h3>1. Захиалга баталгаажуулах</h3><p>Захиалгын төлбөрийг урьдчилан бүрэн төлснөөр захиалга баталгаажна. Төлбөр 24 цагийн дотор манай дансанд орж ирээгүй бол захиалга цуцлагдана.</p>'+
+    '<h3>2. Хүргэлтийн хугацаа</h3><ul><li>Улаанбаатар хотод: захиалга баталгаажсанаас хойш <b>48 цагийн</b> дотор, таны заасан хаягаар.</li><li>Орон нутагт: <b>3–5 хоногийн</b> дотор.</li></ul><p>Барааг мэргэжлийн хүргэлтийн компани хүргэнэ. Барааны жин, овор хэмжээнээс үл хамааран ижил хугацаанд хүргэнэ.</p>'+
+    '<h3>3. Хүргэлтийн төлбөр (Улаанбаатар)</h3><ul>{{ZONES}}</ul><p>Орон нутгийн унааны дайвар болон Монгол шуудангийн хүргэлтийн төлбөрийг захиалагч хариуцна.</p>'+
+    '<h3>4. Буцаалт, солилт — сэтгэл ханамжийн баталгаа</h3><p>Худалдан авсан бараа тань тохирохгүй бол солих эсвэл буцаах боломжтой:</p><ul><li>Улаанбаатар хотод: бараа хүргэгдсэнээс хойш <b>48 цагийн</b> дотор.</li><li>Орон нутагт: бараа хүргэгдсэнээс хойш <b>168 цагийн (7 хоног)</b> дотор.</li></ul>'+
+    '<h3>5. Буцаалт хийхэд анхаарах зүйлс</h3><ul>'+
+      '<li>Буцаалт, солилтыг Хан-Уул дүүргийн Food City худалдааны төвийн VIVI салбар дээр хийнэ.</li>'+
+      '<li>Бараа хэрэглээгүй, бохирдоогүй, шошго, хайрцагтай, анхны хэлбэр, чанараа алдаагүй байх ёстой.</li>'+
+      '<li>Онлайн захиалгын дугаар болон төлбөрийн баримтаа авчирна.</li>'+
+      '<li>Буцаалт хийхэд таны утасны дугаар болон мөнгө шилжүүлэх банкны дансыг бүртгэнэ.</li>'+
+      '<li>И-баримт уншуулсан бол 10%-ийг суутгаж, үлдэгдлийг буцаан олгоно.</li>'+
+      '<li>Буцаасан барааны төлбөрийг бараа хүлээн авснаас хойш 36 цагийн дотор таны дансанд шилжүүлнэ.</li>'+
+      '<li>Хэмжээ солих бол эхний барааг буцаасны дараа дараагийн барааг сонгоно. Нэг захиалгын барааг 1 удаа сольж болно.</li>'+
+      '<li>Өөрийн хүсэлтээр хүргэлтээр солих бол хүргэлтийн төлбөрийг захиалагч хариуцна.</li></ul>'],
+  terms:["Үйлчилгээний нөхцөл",
+    '<h3>1. Ерөнхий</h3><p>Энэхүү нөхцөл нь Вивекавикториа ХХК-ийн (цаашид «VIVI») vivi.mn цахим дэлгүүрээр бараа захиалах, худалдан авахад үйлчилнэ. Захиалга өгснөөр та энэ нөхцөлийг хүлээн зөвшөөрсөнд тооцно.</p>'+
+    '<h3>2. Хэрэглэгчийн эрх, үүрэг</h3><ul><li>Бараа, үйлчилгээний талаар дэлгэрэнгүй мэдээлэл, арчилгааны заавар авах эрхтэй.</li><li>VIVI-ийн үйлчилгээтэй холбоотой санал, гомдол, хүсэлтээ чөлөөтэй илэрхийлэх эрхтэй.</li><li>Захиалгад оруулах мэдээллээ (нэр, утас, хүргэлтийн хаяг) үнэн зөв оруулах үүрэгтэй. Буруу мэдээллээс үүсэх эрсдэл, хохирлыг хэрэглэгч хариуцна.</li></ul>'+
+    '<h3>3. Захиалга, төлбөр</h3><ul><li>Захиалга төлбөр бүрэн төлөгдсөнөөр баталгаажна. Төлбөрийг QPay эсвэл дансаар шилжүүлж төлнө.</li><li>Бараа захиалгын дараа дууссан тохиолдолд бид тантай холбогдож, төлбөрийг бүрэн буцаан олгоно.</li></ul>'+
+    '<h3>4. Үнэ, урамшуулал</h3><ul><li>Сайтад харагдах үнэ нь Монгол төгрөгөөр, НӨАТ орсон үнэ юм.</li><li>Урамшууллын үнэ зөвхөн урамшууллын хугацаанд, үлдэгдэл хүрэлцэх хүртэл хүчинтэй.</li></ul>'+
+    '<h3>5. Хүргэлт, буцаалт</h3><p><a href="#/info/delivery" style="text-decoration:underline">Хүргэлт, буцаалтын нөхцөл</a>-ийг үзнэ үү.</p>'+
+    '<h3>6. Холбоо барих</h3><p>Утас: 7705-1818 · И-мэйл: info@vivi.mn</p>'],
+  privacy:["Нууцлалын баталгаа",
+    '<h3>1. Цуглуулах мэдээлэл</h3><p>Захиалга өгөхөд таны нэр, утасны дугаар, хүргэлтийн хаяг, захиалгын мэдээллийг авна. Манай сайтад бүртгүүлэх шаардлагагүй. Таны сагс, хадгалсан бараа зөвхөн таны төхөөрөмж дээр хадгалагдана.</p>'+
+    '<h3>2. Ашиглах зорилго</h3><p>Мэдээллийг зөвхөн захиалгыг биелүүлэх, хүргэх, тантай холбогдох, буцаалт хийхэд ашиглана.</p>'+
+    '<h3>3. Бусдад түгээхгүй</h3><p>Вивекавикториа ХХК нь хэрэглэгчийн хувийн мэдээллийг гуравдагч этгээдэд ашиглуулахгүй, түгээхгүй, худалдахгүй. Зөвхөн хүргэлт хийхэд шаардлагатай мэдээллийг хүргэлтийн ажилтанд өгнө.</p>'+
+    '<h3>4. Хамгаалалт</h3><p>Мэдээллийг хамгаалагдсан системд хадгалж, зөвхөн эрх бүхий ажилтнууд ашиглана.</p>'+
+    '<h3>5. Холбоо барих</h3><p>Асуулт байвал 7705-1818 утсаар эсвэл info@vivi.mn хаягаар холбогдоно уу.</p>'],
+  faq:["Түгээмэл асуулт",
+    '<details open><summary>Хэрхэн захиалга хийх вэ?</summary><p>Бараагаа сонгоод хэмжээгээ тодорхойлж «Сагсанд нэмэх» дарна. Сагс → «Захиалга баталгаажуулах» хэсэгт нэр, утас, хаягаа оруулж, төлбөрөө төлнө. Бүртгүүлэх шаардлагагүй.</p></details>'+
+    '<details><summary>Ямар төлбөрийн хэлбэр байдаг вэ?</summary><p>QPay болон дансаар шилжүүлэх. Дансаар төлөхдөө захиалгын дугаараа гүйлгээний утгад бичнэ.</p></details>'+
+    '<details><summary>Хүргэлт хэд хоног болох вэ, хэд вэ?</summary><p>Улаанбаатарт 48 цагийн дотор, орон нутагт 3–5 хоногт. Хүргэлтийн төлбөр бүсээс хамаарна — <a href="#/info/delivery" style="text-decoration:underline">дэлгэрэнгүй</a>.</p></details>'+
+    '<details><summary>Захиалгынхаа явцыг яаж шалгах вэ?</summary><p>«<a href="#/track" style="text-decoration:underline">Захиалга шалгах</a>» хэсэгт захиалгын дугаараа оруулна.</p></details>'+
+    '<details><summary>Буцаах, солих боломжтой юу?</summary><p>Тийм. Улаанбаатарт 48 цаг, орон нутагт 7 хоногийн дотор Food City салбар дээр буцаах, солих боломжтой — <a href="#/info/delivery" style="text-decoration:underline">нөхцөл</a>.</p></details>'+
+    '<details><summary>Ваучер, бэлгийн карт ашиглаж болох уу?</summary><p>Болно. Захиалга хийхдээ кодоо оруулбал ажилтан үлдэгдлийг шалгаж хасна.</p></details>'+
+    '<details><summary>Хэмжээгээ яаж сонгох вэ?</summary><p>Барааны хуудсанд байгаа хэмжээ бүр бэлэн үлдэгдэлтэй. Эргэлзвэл 7705-1818 эсвэл Messenger-ээр асуугаарай.</p></details>'],
+  howto:["Онлайн захиалга хийх заавар",'<ol style="padding-left:20px;color:var(--ink2)"><li>Бараагаа сонгож хэмжээгээ тодорхойлно.</li><li>«Сагсанд нэмэх» товч дарна.</li><li>Сагс → «Захиалга баталгаажуулах».</li><li>Нэр, утас, хаяг, хүргэлтийн бүсээ оруулна.</li><li>QPay эсвэл дансаар төлбөрөө төлнө.</li><li>«Захиалга шалгах» хэсгээс захиалгынхаа явцыг харна.</li></ol>'],
+  sizes:["Хэмжээний заавар",'<p>Барааны хуудсанд зөвхөн бэлэн байгаа хэмжээ идэвхтэй харагдана. LPP брэндийн хэмжээ Европын стандартаар (XS–XL, хүүхдийнх өндрөөр: 104, 110, 116…) байна.</p><p>Хэмжээ сонгоход тусламж хэрэгтэй бол 7705-1818 эсвэл Messenger-ээр асуугаарай.</p>']
 };
-function vInfo(k){const x=INFO[k];return x?'<div class="crumbs"><a href="#/">Нүүр</a> / '+x[0]+'</div><div class="info"><h1>'+x[0]+'</h1>'+x[1].replace("{{ZONES}}",DATA.zones.map(z=>'<li>'+esc(z.name)+' — '+money(z.fee)+'</li>').join(""))+'</div>':'<div class="empty">Хуудас олдсонгүй.</div>'}
+function vInfo(k){const x=INFO[k];if(!x)return '<div class="empty">Хуудас олдсонгүй.</div>';
+  return '<div class="crumbs"><a href="#/">Нүүр</a> / '+x[0]+'</div><div class="info"><h1>'+x[0]+'</h1>'+
+    x[1].replace("{{ZONES}}",DATA.zones.map(z=>'<li>'+esc(z.name)+' — '+money(z.fee)+(z.desc?' <span class="muted">('+esc(z.desc)+')</span>':'')+'</li>').join(""))
+        .replace("{{ADDR_DRAGON}}",esc(CONFIG.addr.dragon||"")).replace("{{ADDR_NIISLEL}}",esc(CONFIG.addr.niislel||""))+helpHtml()+'</div>'}
 function vGift(){return '<div class="crumbs"><a href="#/">Нүүр</a> / Бэлгийн карт</div><div class="info"><h1>Бэлгийн карт</h1><p>VIVI-ийн бэлгийн картыг бүх салбар болон онлайн дэлгүүрт ашиглана. Ашиглаагүй үлдэгдэл картанд хадгалагдана.</p><div class="cats" style="grid-template-columns:repeat(3,1fr);margin-top:20px">'+[50000,100000,200000].map(v=>'<div class="cat" style="background:var(--ink);color:#fff;min-height:130px"><b style="letter-spacing:.1em">VIVI GIFT CARD</b><b style="font-size:22px">'+money(v)+'</b></div>').join("")+'</div><div class="note">Онлайнаар бэлгийн карт худалдан авах боломж удахгүй нэмэгдэнэ. Одоогоор салбаруудаас авах боломжтой.</div></div>'}
+
+/* ------------------------------ URL (25.1) ------------------------------
+   Бараа бүр өөрийн хаягтай: ?p=ID, ?c=women, ?b=SINSAY, ?q=хайлт, ?order=ID, ?info=delivery, ?v=sale …
+   Загварууд дотооддоо «#/p/ID» хэлбэрээр бичигдэнэ; fixLinks() жинхэнэ хаяг болгоно. Хуучин #/ холбоос ажиллана. */
+const RT={
+  toQ(path){const p=String(path||"").replace(/^#?\/?/,"").split("/"),k=p[0],v=p.slice(1).join("/");
+    if(!k)return location.pathname;
+    if(k==="p")return "?p="+v; if(k==="c")return "?c="+v; if(k==="b")return "?b="+v; if(k==="search")return "?q="+v;
+    if(k==="order")return "?order="+v; if(k==="info")return "?info="+v; return "?v="+k;},
+  cur(){const u=new URLSearchParams(location.search),e=encodeURIComponent;
+    if(u.get("p"))return "#/p/"+e(u.get("p")); if(u.get("c"))return "#/c/"+e(u.get("c")); if(u.get("b"))return "#/b/"+e(u.get("b"));
+    if(u.has("q"))return "#/search/"+e(u.get("q")); if(u.get("order"))return "#/order/"+e(u.get("order")); if(u.get("info"))return "#/info/"+e(u.get("info"));
+    if(u.get("v"))return "#/"+u.get("v"); return "#/";}
+};
+function go(path,replace){const url=RT.toQ(path);try{replace?history.replaceState(null,"",url):history.pushState(null,"",url)}catch(e){location.href=url;return}closeAll();hideSugg();route()}
+function fixLinks(root){(root||document).querySelectorAll('a[href^="#/"]').forEach(a=>{const r=a.getAttribute("href");a.dataset.r=r;a.setAttribute("href",RT.toQ(r))})}
+
+/* ------------------------------ Google / Facebook ------------------------------ */
+function upMeta(attr,key,val){let e=document.head.querySelector('meta['+attr+'="'+key+'"]');if(!e){e=document.createElement("meta");e.setAttribute(attr,key);document.head.appendChild(e)}e.setAttribute("content",val||"")}
+function absUrl(u){try{return new URL(u,location.href).href}catch(e){return u||""}}
+function setMeta(title,desc,img,ld){
+  document.title=title; upMeta("name","description",desc);
+  upMeta("property","og:title",title); upMeta("property","og:description",desc); upMeta("property","og:type",ld?"product":"website");
+  upMeta("property","og:url",location.href); upMeta("property","og:site_name","VIVI Great Brands"); if(img)upMeta("property","og:image",absUrl(img));
+  let c=document.head.querySelector('link[rel="canonical"]');if(!c){c=document.createElement("link");c.rel="canonical";document.head.appendChild(c)}
+  c.href=location.origin+location.pathname+location.search;
+  let s=$("ldjson");if(!s){s=document.createElement("script");s.type="application/ld+json";s.id="ldjson";document.head.appendChild(s)}
+  s.textContent=ld?JSON.stringify(ld):"";
+}
+function metaFor(p){
+  const site="VIVI — SINSAY, RESERVED, MOHITO, CROPP, HOUSE | Онлайн дэлгүүр";
+  if(p[0]==="p"){const it=DATA.byM.get(p[1]);if(it){const u=unitInfo(it),img=(it.img&&it.img[0])||"";
+    return setMeta(it.n+" — "+it.b+" | VIVI",it.b+" "+it.n+". Үнэ "+money(u.price)+(u.old>u.price?" (хуучин үнэ "+money(u.old)+")":"")+". Улаанбаатарт 48 цагт хүргэнэ.",img,
+      {"@context":"https://schema.org","@type":"Product",name:it.n,brand:{"@type":"Brand",name:it.b},sku:it.mo||it.m,image:img?[absUrl(img)]:undefined,description:it.d||undefined,
+       offers:{"@type":"Offer",priceCurrency:"MNT",price:u.price,availability:stockOf(it)>0?"https://schema.org/InStock":"https://schema.org/OutOfStock",url:location.href}})}}
+  if(p[0]==="c"){const c=CATS.find(x=>x.id===p[1]);if(c)return setMeta(c.name+" | VIVI онлайн дэлгүүр",c.name+" — дэлхийн брэндийн бараа хямд үнээр. Улаанбаатарт хүргэлттэй.")}
+  if(p[0]==="b")return setMeta(p[1]+" | VIVI онлайн дэлгүүр",p[1]+" брэндийн бараа VIVI онлайн дэлгүүрт. Улаанбаатарт хүргэлттэй.");
+  if(p[0]==="info"&&INFO[p[1]])return setMeta(INFO[p[1]][0]+" | VIVI",INFO[p[1]][0]+" — VIVI Great Brands");
+  const T={sale:"Онцгой хямдрал",new:"Шинээр ирсэн",brands:"Брендүүд",saved:"Хадгалсан бараа",checkout:"Захиалга",track:"Захиалга шалгах",giftcard:"Бэлгийн карт",cats:"Ангилал",search:"Хайлт"};
+  if(T[p[0]])return setMeta(T[p[0]]+" | VIVI",site);
+  setMeta(site,"VIVI Great Brands — SINSAY, RESERVED, MOHITO, CROPP, HOUSE брэндийн хувцас, гутал, гэр ахуй, хичээлийн хэрэглэл. Улаанбаатарт 48 цагт хүргэнэ.");
+}
+
+/* ------------------------------ хайлт, санал болголт ------------------------------ */
+let SIDX=null;
+function sText(x){if(!x._s)x._s=norm(x.n+" "+x.b+" "+(x.mo||"")+" "+((CATS.find(c=>c.id===x.c)||{}).name||""));return x._s}
+function sMatch(q){const t=norm(q).trim().split(/\s+/).filter(Boolean);return t.length?DATA.items.filter(x=>{const s=sText(x);return t.every(w=>s.includes(w))}):[]}
+const RECS={get:()=>store.get("rs",[]),add(q){q=String(q||"").trim();if(!q)return;store.set("rs",[q,...RECS.get().filter(x=>x!==q)].slice(0,6))}};
+let SG={act:-1};
+function hideSugg(){const s=$("sugg");if(s)s.classList.add("hide");SG.act=-1}
+function showSugg(){
+  const q=$("q").value.trim(),nq=norm(q).trim(),s=$("sugg");let h="";
+  const thumb=it=>'<span class="th">'+((it.img&&it.img[0])?'<img src="'+esc(it.img[0])+'" alt="" loading="lazy" onerror="this.remove()">':(it.e||EMO[it.c]||"🛍️"))+'</span>';
+  if(!nq){
+    const r=RECS.get();
+    if(r.length)h+='<h5>Сүүлд хайсан</h5>'+r.map(x=>'<a href="#/search/'+encodeURIComponent(x)+'" data-q="'+esc(x)+'">🕘 '+esc(x)+'</a>').join("");
+    h+='<h5>Ангилал</h5>'+catsWith().slice(0,6).map(c=>'<a href="#/c/'+c.id+'">'+c.ic+' '+esc(c.name)+'</a>').join("");
+  }else{
+    const cats=catsWith().filter(c=>norm(c.name).includes(nq)).slice(0,3);
+    const brands=[...new Set(DATA.items.map(x=>x.b))].filter(b=>norm(b).includes(nq)).slice(0,3);
+    const all=sMatch(q).filter(x=>stockOf(x)>0),prods=all.slice().sort(imgFirst(()=>0)).slice(0,6);
+    if(cats.length)h+='<h5>Ангилал</h5>'+cats.map(c=>'<a href="#/c/'+c.id+'">'+c.ic+' '+esc(c.name)+'</a>').join("");
+    if(brands.length)h+='<h5>Брэнд</h5>'+brands.map(b=>'<a href="#/b/'+encodeURIComponent(b)+'"><b style="letter-spacing:.06em">'+esc(b)+'</b></a>').join("");
+    if(prods.length)h+='<h5>Бараа</h5>'+prods.map(it=>{const u=unitInfo(it);return '<a href="#/p/'+encodeURIComponent(it.m)+'">'+thumb(it)+'<span><span class="xs muted" style="display:block;letter-spacing:.06em">'+esc(it.b)+'</span>'+esc(it.n)+'</span><span class="pp2'+(u.old>u.price?' sale':'')+'">'+money(u.price)+'</span></a>'}).join("");
+    h+=all.length?'<a class="all" href="#/search/'+encodeURIComponent(q)+'" data-q="'+esc(q)+'">Бүх үр дүн ('+all.length+') →</a>':'<div class="muted small" style="padding:12px 14px">“'+esc(q)+'” гэсэн бараа олдсонгүй</div>';
+  }
+  s.innerHTML=h;fixLinks(s);s.classList.remove("hide");SG.act=-1;
+}
+function sugKey(e){const s=$("sugg"),L=[...s.querySelectorAll("a")];
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(s.classList.contains("hide")||!L.length)return;e.preventDefault();SG.act=(SG.act+(e.key==="ArrowDown"?1:-1)+L.length)%L.length;L.forEach((a,i)=>a.classList.toggle("act",i===SG.act));return}
+  if(e.key==="Escape"){hideSugg();$("q").blur();return}
+  if(e.key==="Enter"){e.preventDefault();const a=L[SG.act];if(a&&!s.classList.contains("hide")){if(a.dataset.q)RECS.add(a.dataset.q);go(a.dataset.r)}else{const v=$("q").value.trim();if(v){RECS.add(v);go("#/search/"+encodeURIComponent(v))}}$("q").blur();$("srch").classList.remove("on")}}
+
+/* ------------------------------ нүүр хуудас (25.1) ------------------------------ */
+function pickImg(list){return list.find(x=>x.img&&x.img.length)||list[0]}
+function tileHtml(cls,title,sub,href,it,tone){
+  const img=it&&it.img&&it.img[0];
+  return '<a class="ht '+cls+'" href="'+href+'" style="background:'+(tone||"#2a2a2a")+'">'+(img?'<img src="'+esc(img)+'" alt="'+esc(title)+'" loading="eager" onerror="this.remove()">':'<span class="hemo">'+((it&&(it.e||EMO[it.c]))||"🛍️")+'</span>')+
+    '<span class="ov"><b>'+esc(title)+'</b><span>'+esc(sub)+' →</span></span></a>';
+}
+function vHome(){
+  const L=DATA.items.filter(x=>stockOf(x)>0);
+  const nw=L.filter(x=>x.nw).sort(imgFirst((a,b)=>(b.at||"")<(a.at||"")?-1:1)).slice(0,12);
+  const sale=L.map(x=>[x,unitInfo(x)]).filter(([x,u])=>u.pair||pct(u.old,u.price)>=25).sort((a,b)=>(hasImg(b[0])-hasImg(a[0]))||pct(b[1].old,b[1].price)-pct(a[1].old,a[1].price)).slice(0,12).map(a=>a[0]);
+  const rec=RECENT.map(m=>DATA.byM.get(m)).filter(Boolean).slice(0,8);
+  const row=(t,h,arr)=>arr.length?'<section class="sec"><div class="sech"><h2>'+t+'</h2><a href="'+h+'">Бүгдийг үзэх</a></div><div class="row">'+arr.map(cardHtml).join("")+'</div></section>':"";
+  const act=DATA.promos.filter(promoOn),cw=catsWith();
+  const byCat=id=>L.filter(x=>x.c===id).sort(imgFirst(()=>0));
+  // баннер: урамшуулал/шинэ + 3 ангилал, барааны жинхэнэ зургаар
+  const T=[];
+  if(act.length&&sale.length)T.push(["big",act[0].name,"Урамшуулалтай бараа","#/sale",pickImg(sale),"#b3262e"]);
+  else if(nw.length)T.push(["big","Шинээр ирсэн","Шинэ загварууд","#/new",pickImg(nw),"#2b2b2b"]);
+  const tones=["#5a4636","#3c4a57","#4d5a49","#57414f"];
+  cw.filter(c=>byCat(c.id).length).sort((a,b)=>byCat(b.id).length-byCat(a.id).length).slice(0,4-T.length).forEach((c,i)=>T.push([T.length===1?"mid":"s"+(T.length-1),c.name,"Үзэх","#/c/"+c.id,pickImg(byCat(c.id)),tones[i%4]]));
+  if(T.length&&T[0][0]!=="big")T[0][0]="big";
+  const ends=act.filter(p=>p.end).map(p=>p.end.slice(5).replace("-","/")).sort()[0];
+  return (act.length?'<a class="promo" href="#/sale"><span>🔥 '+esc(act.map(p=>p.name).join(" · "))+(ends?' · '+esc(ends)+' хүртэл':'')+'</span><span style="margin-left:auto;white-space:nowrap">Үзэх →</span></a>':'')+
+    (T.length?'<section class="hgrid n'+T.length+'">'+T.map(t=>tileHtml(t[0],t[1],t[2],t[3],t[4],t[5])).join("")+'</section>':'')+
+    '<nav class="chiprow"><a class="dark" href="#/new">✨ Шинээр ирсэн</a><a class="dark red" href="#/sale">🔥 Онцгой хямдрал</a>'+cw.map(c=>'<a href="#/c/'+c.id+'">'+c.ic+' '+esc(c.name)+'</a>').join("")+'<a href="#/brands">🏷️ Брендүүд</a></nav>'+
+    row("Шинээр ирсэн","#/new",nw)+row("Онцгой хямдрал","#/sale",sale)+
+    cw.slice().sort((a,b)=>byCat(b.id).length-byCat(a.id).length).slice(0,4).map(c=>row(c.name,"#/c/"+c.id,byCat(c.id).slice(0,12))).join("")+
+    brandStrip()+row("Саяхан үзсэн","#/saved",rec);
+}
+function brandStrip(){const B={};DATA.items.filter(x=>stockOf(x)>0).forEach(x=>{B[x.b]=(B[x.b]||0)+1});const k=Object.keys(B).sort((a,b)=>B[b]-B[a]).slice(0,10);
+  return k.length>1?'<section class="sec"><div class="sech"><h2>Брендүүд</h2><a href="#/brands">Бүгдийг үзэх</a></div><div class="brands">'+k.map(b=>'<a href="#/b/'+encodeURIComponent(b)+'">'+esc(b)+'</a>').join("")+'</div></section>':""}
+function vCats(){
+  const cw=catsWith(),n=id=>DATA.items.filter(x=>x.c===id&&stockOf(x)>0).length;
+  return '<div class="lh" style="margin-top:16px"><h1>Ангилал</h1></div><div class="catlist">'+
+    '<a href="#/new">✨ Шинээр ирсэн</a><a href="#/sale" class="sale">🔥 Онцгой хямдрал</a>'+
+    cw.map(c=>'<a href="#/c/'+c.id+'">'+c.ic+' '+esc(c.name)+'<span class="n">'+n(c.id)+'</span></a>').join("")+
+    '<a href="#/brands">🏷️ Брендүүд</a><a href="#/giftcard">🎁 Бэлгийн карт</a></div>'+
+    '<h3 style="margin:26px 0 6px">Тусламж</h3><div class="catlist"><a href="#/track">📦 Захиалга шалгах</a><a href="#/info/delivery">🚚 Хүргэлт, буцаалтын нөхцөл</a><a href="#/info/faq">❓ Түгээмэл асуулт</a><a href="#/info/stores">📍 Салбарын хаяг байршил</a></div>'+helpHtml();
+}
+function helpHtml(){return '<div class="help"><span>Асуух зүйл байна уу?</span><a href="tel:77051818">📞 '+esc(CONFIG.phone)+'</a><a href="https://m.me/ViviGreatBrands" target="_blank" rel="noopener">💬 Messenger</a><span class="muted xs">Өдөр бүр 9:00–18:00</span></div>'}
+
+/* ------------------------------ барааны доод самбар (утас) ------------------------------ */
+let PBIO=null;
+function pbarOff(){const b=$("pbar");if(b)b.classList.remove("on");if(PBIO){window.removeEventListener("scroll",PBIO);PBIO=null}}
+function pbarFor(it){
+  const b=$("pbar");if(!b||!$("pAdd"))return;
+  const upd=()=>{const s=it.sz.find(z=>z[1]===PSEL),u=unitInfo(it,s);$("pbP").textContent=money(u.price);$("pbN").textContent=s&&s[0]!=="—"?"Хэмжээ: "+s[0]:it.sz.length>1||it.sz[0][0]!=="—"?"Хэмжээгээ сонгоно уу":it.n;
+    $("pbB").disabled=$("pAdd").disabled;$("pbB").textContent=$("pAdd").textContent};
+  upd();pbarFor.upd=upd;
+  $("pbB").onclick=()=>{if(!PSEL){const z=document.querySelector(".sizes");if(z)z.scrollIntoView({behavior:"smooth",block:"center"});toast("Хэмжээгээ сонгоно уу");return}$("pAdd").click()};
+  let tk=0;PBIO=()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const a=$("pAdd");if(a)b.classList.toggle("on",a.getBoundingClientRect().bottom<0)})};
+  window.addEventListener("scroll",PBIO,{passive:true});
+}
+function shareIt(it){const url=location.href,t=it.b+" "+it.n;
+  if(navigator.share){navigator.share({title:t,url}).catch(()=>{});return}
+  try{navigator.clipboard.writeText(url).then(()=>toast("Холбоос хуулагдлаа"),()=>toast(url))}catch(e){toast(url)}}
 
 /* ------------------------------ router ------------------------------ */
 let LASTR="";
 function route(keepFilter){
-  const h=location.hash||"#/", p=h.slice(2).split("/").map(decodeURIComponent);
+  const h=RT.cur(), p=h.slice(2).split("/").map(x=>{try{return decodeURIComponent(x)}catch(e){return x}});
+  pbarOff(); hideSugg();
   const key=p[0]+"/"+(p[1]||"");
   if(key!==LASTR && !keepFilter){ if(!["c","b","new","sale","search"].includes(p[0])||LASTR.split("/")[0]!==p[0]||LASTR!==key) LF={brands:[],sizes:[],min:"",max:"",sort:LF.sort,stock:true}; }
   if(key!==LASTR && !keepFilter) LIMIT.n=48;
@@ -883,7 +1137,8 @@ function route(keepFilter){
   else if(p[0]==="b") html=vList(p[1],A.filter(x=>x.b===p[1]),"Брендүүд / "+p[1]);
   else if(p[0]==="new") html=vList("Шинээр ирсэн",A.filter(x=>x.nw));
   else if(p[0]==="sale") html=vList("Онцгой хямдрал",A.filter(x=>x.o>x.p));
-  else if(p[0]==="search"){const q=norm(p[1]);html=vList('Хайлт: “'+(p[1]||"")+'”',A.filter(x=>norm(x.n+" "+x.b+" "+x.m+" "+(CATS.find(c=>c.id===x.c)||{}).name).includes(q)),"Хайлт")}
+  else if(p[0]==="search"){html=vList('Хайлт: “'+(p[1]||"")+'”',sMatch(p[1]||""),"Хайлт");if($("q")&&document.activeElement!==$("q"))$("q").value=p[1]||""}
+  else if(p[0]==="cats") html=vCats();
   else if(p[0]==="p") html=vProduct(p[1]);
   else if(p[0]==="saved") html=vSaved();
   else if(p[0]==="brands") html=vBrands();
@@ -893,8 +1148,10 @@ function route(keepFilter){
   else if(p[0]==="giftcard") html=vGift();
   else if(p[0]==="info") html=vInfo(p[1]);
   else html='<div class="empty">Хуудас олдсонгүй.</div>';
-  $("app").innerHTML=html;
-  document.querySelectorAll("nav.menu a,.mnav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===h));
+  $("app").innerHTML=html; fixLinks($("app"));
+  document.querySelectorAll("nav.menu a,.mnav a").forEach(a=>a.classList.toggle("on",(a.dataset.r||a.getAttribute("href"))===h));
+  document.querySelectorAll("#bnav a").forEach(a=>a.classList.toggle("on",(a.dataset.r||"")===(h==="#/"?"#/":h)||(h==="#/"&&a.dataset.k==="")));
+  try{metaFor(p)}catch(e){}
   bindList(); if(p[0]==="p") bindProduct(p[1]); if(p[0]==="order") bindOrder(p[1]); bindCheckout(); bindTrack();
   window.scrollTo(0,sy);
 }
@@ -915,10 +1172,18 @@ function init(){
   $("bCart").onclick=openCart; $("dClose").onclick=closeAll; $("scrim").onclick=closeAll;
   $("bBurger").onclick=()=>{$("mnav").classList.add("on");$("scrim").classList.add("on")};
   $("mnav").addEventListener("click",e=>{if(e.target.closest("a")||e.target.id==="mClose")closeAll()});
-  $("bSearch").onclick=()=>{$("srch").classList.toggle("on");$("q").focus()};
-  let qt; $("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{const v=$("q").value.trim();if(v.length>=2)location.hash="#/search/"+encodeURIComponent(v)},350)});
-  $("q").addEventListener("keydown",e=>{if(e.key==="Enter"){const v=$("q").value.trim();if(v){location.hash="#/search/"+encodeURIComponent(v);$("srch").classList.remove("on")}}});
-  window.addEventListener("hashchange",()=>{closeAll();route()});
+  const openSearch=()=>{$("srch").classList.add("on");$("q").focus();showSugg()};
+  $("bSearch").onclick=openSearch; $("bnSearch").onclick=openSearch; $("bnCart").onclick=openCart;
+  let qt; $("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(showSugg,120)});
+  $("q").addEventListener("focus",showSugg);
+  $("q").addEventListener("keydown",sugKey);
+  document.addEventListener("click",e=>{if(!e.target.closest("#srch")&&!e.target.closest("#bSearch")&&!e.target.closest("#bnSearch")){hideSugg();$("srch").classList.remove("on")}});
+  $("sugg").addEventListener("click",e=>{const a=e.target.closest("a[data-q]");if(a)RECS.add(a.dataset.q)});
+  // дотоод холбоос: хуудас дахин ачаалахгүй
+  document.addEventListener("click",e=>{const a=e.target.closest("a[data-r]");if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();$("srch").classList.remove("on");$("q").blur();go(a.dataset.r)});
+  window.addEventListener("popstate",()=>{closeAll();route()});
+  if(/^#\//.test(location.hash)){try{history.replaceState(null,"",RT.toQ(location.hash))}catch(e){}}
+  fixLinks(document);
   drawBadges();
 }
 init();
@@ -926,7 +1191,8 @@ loadCatalog().then(()=>{
   const has=new Set(catsWith().map(c=>c.id)),ok=m=>!/^#\/c\//.test(m[0])||has.has(m[0].slice(4));
   const ml=MENU.filter(ok);
   $("menu").innerHTML=ml.map(m=>'<a href="'+m[0]+'"'+(m[2]?' class="'+m[2]+'"':'')+'>'+m[1]+'</a>').join("");
-  $("mnav").querySelectorAll("a").forEach(a=>{const h=a.getAttribute("href");if(/^#\/c\//.test(h)&&!has.has(h.slice(4)))a.remove()});
+  $("mnav").querySelectorAll("a").forEach(a=>{const h=a.dataset.r||a.getAttribute("href");if(/^#\/c\//.test(h)&&!has.has(h.slice(4)))a.remove()});
+  fixLinks(document);
   route();drawBadges()});
 </script>
 </body>
