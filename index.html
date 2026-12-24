@@ -463,7 +463,8 @@ async function loadCatalog(){
       const meta = m.data(), rows=[];
       const docs = await Promise.all(meta.chunks.map(c=>DATA.fb.db.collection("web_catalog").doc(c.id).get()));
       docs.forEach(d=>{ if(d.exists) rows.push(...JSON.parse(d.data().d)) });
-      cat = {items:rows, promos:meta.promos||[], zones:meta.zones||null};
+      // 24.53: самбарын тохиргоо «Зураггүй барааг харуулахгүй» (meta.imgOnly)
+      cat = {items:meta.imgOnly?rows.filter(x=>x.img&&x.img.length):rows, promos:meta.promos||[], zones:meta.zones||null};
       DATA.mode = "live";
     }catch(e){ console.warn("Каталог татагдсангүй:",e); DATA.err=e; cat={items:[],promos:[],zones:null}; DATA.mode="live"; }
   }
@@ -599,10 +600,12 @@ const grid = L => L.length ? '<div class="grid">'+L.slice(0,LIMIT.n).map(cardHtm
 const LIMIT={n:48};
 const catsWith = ()=>CATS.filter(c=>DATA.items.some(x=>x.c===c.id&&stockOf(x)>0));
 
+/* 24.53: зурагтай бараа эхэнд */
+const hasImg=x=>x&&x.img&&x.img.length?1:0, imgFirst=f=>(a,b)=>(hasImg(b)-hasImg(a))||f(a,b);
 function vHome(){
   const L=DATA.items.filter(x=>stockOf(x)>0);
-  const nw=L.filter(x=>x.nw).sort((a,b)=>(b.at||"")<(a.at||"")?-1:1).slice(0,12);
-  const sale=L.map(x=>[x,unitInfo(x)]).filter(([x,u])=>u.pair||pct(u.old,u.price)>=25).sort((a,b)=>pct(b[1].old,b[1].price)-pct(a[1].old,a[1].price)).slice(0,12).map(a=>a[0]);
+  const nw=L.filter(x=>x.nw).sort(imgFirst((a,b)=>(b.at||"")<(a.at||"")?-1:1)).slice(0,12);
+  const sale=L.map(x=>[x,unitInfo(x)]).filter(([x,u])=>u.pair||pct(u.old,u.price)>=25).sort((a,b)=>(hasImg(b[0])-hasImg(a[0]))||pct(b[1].old,b[1].price)-pct(a[1].old,a[1].price)).slice(0,12).map(a=>a[0]);
   const rec=RECENT.map(m=>DATA.byM.get(m)).filter(Boolean).slice(0,8);
   const row=(t,h,arr)=>arr.length?'<section class="sec"><div class="sech"><h2>'+t+'</h2><a href="'+h+'">Бүгдийг үзэх</a></div><div class="row">'+arr.map(cardHtml).join("")+'</div></section>':"";
   const act=DATA.promos.filter(promoOn);
@@ -622,7 +625,7 @@ function vList(title, base, crumb){
     (!LF.min||U.get(x.m).price>=+LF.min)&&(!LF.max||U.get(x.m).price<=+LF.max)&&(!LF.stock||stockOf(x)>0));
   const pr=x=>U.get(x.m).price, dc=x=>{const u=U.get(x.m);return u.pair?50:pct(u.old,u.price)};
   const S={new:(a,b)=>((b.at||"")>(a.at||"")?1:(b.at||"")<(a.at||"")?-1:0),cheap:(a,b)=>pr(a)-pr(b),exp:(a,b)=>pr(b)-pr(a),sale:(a,b)=>dc(b)-dc(a)};
-  L.sort(S[LF.sort]||S.new);
+  L.sort(imgFirst(S[LF.sort]||S.new));
   const af=[...LF.brands.map(b=>["brand",b,b]),...LF.sizes.map(s=>["size",s,"Хэмжээ "+s]),...(LF.min?[["min","","≥ "+money(+LF.min)]]:[]),...(LF.max?[["max","","≤ "+money(+LF.max)]]:[])];
   return '<div class="crumbs"><a href="#/">Нүүр</a> / '+esc(crumb||title)+'</div>'+
   '<div class="lh"><div><h1>'+esc(title)+'</h1><div class="muted small">'+L.length+' бараа</div></div>'+
@@ -665,7 +668,7 @@ function vProduct(m){
   const one=it.sz.length===1&&it.sz[0][0]==="—";
   if(one) PSEL=it.sz[0][1]; else if(!it.sz.some(s=>s[1]===PSEL)) PSEL=null;
   const cat=CATS.find(c=>c.id===it.c);
-  const sim=DATA.items.filter(x=>x.c===it.c&&x.m!==m&&stockOf(x)>0).slice(0,8);
+  const sim=DATA.items.filter(x=>x.c===it.c&&x.m!==m&&stockOf(x)>0).sort((a,b)=>hasImg(b)-hasImg(a)).slice(0,8);
   return '<div class="crumbs"><a href="#/">Нүүр</a> / '+(cat?'<a href="#/c/'+cat.id+'">'+cat.name+'</a> / ':'')+esc(it.n)+'</div>'+
   '<div class="pp"><div class="gal">'+galHtml(it)+'</div><div class="pinfo">'+
     '<div class="br">'+esc(it.b)+'</div><h1>'+esc(it.n)+'</h1>'+
