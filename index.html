@@ -364,6 +364,50 @@ footer a:hover{color:var(--ink)}
   .fapply{bottom:calc(62px + env(safe-area-inset-bottom))!important}
   .flt.on{padding-bottom:160px}
 }
+
+/* ===== 25.2: ангиллын мод, мега цэс, дэд ангиллын товч ===== */
+.tree{padding-top:4px}
+.tree a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;font-size:14px;color:var(--ink)}
+.tree a:hover{background:var(--soft)}
+.tree a .n{margin-left:auto;color:var(--ink3);font-size:12px}
+.tree a.on{background:var(--ink);color:#fff;font-weight:600}.tree a.on .n{color:#ddd}
+.tree a.tall{font-weight:600}
+.tree a.tgrp{font-weight:700;margin-top:8px;text-transform:uppercase;font-size:12.5px;letter-spacing:.05em}
+.tree a.tty.in{padding-left:18px}
+.tsegs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tsegs a{border:1px solid var(--line);border-radius:16px;padding:4px 12px;font-size:13px}
+.tsegs a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lay>*{min-width:0}
+.subnav{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 10px;padding:0 14px 2px}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{flex:0 0 auto;border:1px solid var(--line);border-radius:18px;padding:7px 13px;font-size:13.5px;background:#fff;white-space:nowrap}
+.subnav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.subnav.segs a{font-weight:600;border-radius:8px}
+@media (max-width:1000px){.subnav{display:flex}.flt .tree{display:none}}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(0,0,0,.08);z-index:45}
+.mg{padding:22px 20px 18px}
+.mcols{display:flex;gap:46px;flex-wrap:wrap}
+.mcol{min-width:150px}
+.mcol.w2{columns:2;column-gap:36px}.mcol.w2 h6{column-span:all}
+.mcol h6{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;font-weight:700}
+.mcol a{display:block;padding:4px 0;font-size:14px}
+.mcol a:hover{text-decoration:underline;text-underline-offset:3px}
+.mall{display:inline-block;margin-top:14px;font-weight:600;font-size:14px}
+nav.menu a.hov{border-color:var(--ink)}
+.macc,.cacc details{border-bottom:1px solid var(--line)}
+.macc summary,.cacc summary{padding:13px 4px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:10px}
+.cacc summary{font-size:15px;padding:14px 4px}
+.macc summary::after,.cacc summary::after{content:"+";margin-left:auto;font-size:18px;font-weight:400}
+.macc[open] summary::after,.cacc details[open] summary::after{content:"–"}
+.cacc summary .n{margin-left:auto;color:var(--ink3);font-size:13px}.cacc summary .n+*{margin:0}
+.cacc summary:has(.n)::after{margin-left:10px}
+.cin{padding:0 4px 12px 10px}
+.cin h6{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:10px 0 4px;font-weight:700}
+.mnav .cin a,.cin a{display:flex;align-items:center;padding:8px 2px;border:0;font-size:14.5px;font-weight:400}
+.cin a .n{margin-left:auto;color:var(--ink3);font-size:12px}
+.cin a.b{font-weight:600}
+.cacc a.one{display:flex;align-items:center;gap:10px;padding:14px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.cacc a.one .n{margin-left:auto;color:var(--ink3);font-size:13px}
 </style>
 </head>
 <body>
@@ -390,6 +434,7 @@ footer a:hover{color:var(--ink)}
     </div>
     <nav class="menu" id="menu"></nav>
   </div>
+  <div class="mega hide" id="mega"></div>
 </header>
 
 <main id="app" class="wrap"></main>
@@ -474,6 +519,137 @@ const MENU = [
   ["#/sale","Онцгой хямдрал","red"],["#/brands","Брендүүд"],["#/giftcard","Бэлгийн карт"]
 ];
 
+/* ===== 25.2: ангилал — хэлтэс (Эмэгтэй / Эрэгтэй / Хүүхэд …) → дэд ангилал (Жинс, Куртик …)
+   Барааны нэрээс автоматаар: нэрэнд ХАМГИЙН ЭХЭНД таарсан үг шийднэ («Юүдэнтэй цамц» → юүдэнтэй, «Жинсэн өмд» → жинс).
+   4 дэх утга true = ерөнхий (тодорхой төрөл олдоогүй үед л). ===== */
+const TAX={
+ cl:{n:"Хувцас",L:[
+  ["swim","Усны хувцас",/усны|купальник/],
+  ["sleep","Унтлагын хувцас",/унтлагын|пажама|пижама|халаад/],
+  ["under","Дотуур хувцас",/дотуур|даруулга|трусик|турсик|боксер/],
+  ["snow","Цасны өмд, комбинзон",/цасны|комбинзон/],
+  ["outer","Куртик, хүрэм, пальто",/куртик|куртка|хүрэм|пальто|пуховик|хантааз|жилет|(^| )яак|ветровк|плащ|бомбер|(^| )цув( |$)|шүб|шуба|парка/],
+  ["blazer","Пиджак, жакет",/пиджак|жакет/],
+  ["sport","Спорт хувцас",/тамирын|спорт/],
+  ["hood","Юүдэнтэй цамц, свитшот",/юүдэнтэй|худи|толстовк|свитшот/],
+  ["knit","Сүлжмэл, свитер",/сүлжмэл|свитер|кардиган|джемпер|ноосон цамц/],
+  ["dress","Даашинз",/даашинз|сарафан/],
+  ["skirt","Юбка",/юбка/],
+  ["jeans","Жинс",/жинс/],
+  ["shorts","Шорт",/шорт|бриджи/],
+  ["leg","Ретуз, трико",/ретуз|леггинс|легинс|тайтс|трико/],
+  ["pants","Өмд",/өмд|брюк/],
+  ["body","Боди",/боди|ползунок|сорочик|песочник/],
+  ["tee","Футболк, майк, топ",/футболк|фудболк|фудволк|футволк|подволк|майк|(^| )топ( |$)|поло|лонгслив/],
+  ["shirt","Цамц, блузк",/цамц|блузк|рубашк|туник/],
+  ["set","Хослол, иж бүрдэл",/хослол|(^| )с[эе]т( |$)|иж бүрдэл|костюм|jumpsuit|комбинезон|нярайн хувцас/],
+  ["oth","Бусад хувцас",/хувцас/,true]]},
+ sh:{n:"Гутал",L:[
+  ["snk","Пүүз, кет",/пүүз|(^| )к[еэ][тд]( |$)|кеды|кроссовк|тамирын гутал|слипон/],
+  ["snd","Сандаал, шаахай",/сандаал|шаахай|тапочк|сланц|крокс|босоножк|чийшиг/],
+  ["boot","Түрийтэй гутал",/түрийтэй|ботинк|ботфорт|угги|өвлийн гутал|бойтог/],
+  ["flat","Балерина, туфли",/балерина|туфл|өсгийтэй|лофер|мокасин|pumps/],
+  ["shoe","Бусад гутал",/гутал/,true]]},
+ ac:{n:"Аксессуар",L:[
+  ["bag","Цүнх, түрийвч",/цүнх|үүргэвч|түрийвч|рюкзак|сумк|кош[её]л[её]к/],
+  ["hat","Малгай",/малгай(?!тай)|кепк|панам/],
+  ["glov","Бээлий, ороолт",/бээлий|ороолт|шарф|хүзүүвч|чихэвч|алчуур/],
+  ["sock","Оймс, колготк",/оймс|таавчиг|тавчиг|колготк|гольф/],
+  ["jew","Гоёл, үнэт эдлэл",/зүүлт|ээмэг|бугуйвч|бөгж|гинж/],
+  ["hair","Үсний гоёл",/үсний|үс засах|хавчаар|резин|обручик/],
+  ["belt","Бүс, нүдний шил",/(^| )бүс( |$)|нүдний шил/],
+  ["acc","Бусад аксессуар",/аксессуар|түлхүүрийн|шүхэр|утасны гэр/,true]]},
+ home:{n:"Гэр ахуй",L:[
+  ["kit","Гал тогоо, аяга таваг",/аяга|таваг|(^| )сав( |$)|савтай|халбага|сэрээ|тогоо|хутга|гал тогооны|савх|шилэн|ширээний/],
+  ["tex","Дэр, хөнжил, алчуур",/(^| )дэр( |$)|хөнжил|алчуур|орны|гудас|хивс|даавуун/],
+  ["dec","Чимэглэл, гэрэл",/чимэглэл|гэрэл|(^| )лаа( |$)|ваар|цэцэг|толь|гацуур|зураг|фигур/],
+  ["cln","Ариун цэвэр, угаалга",/ариун цэвр|угаагч|порлон|хогны|шүүлтүүр|шампунь|саван/],
+  ["hoth","Бусад",/./,true]]},
+ toys:{n:"Тоглоом",L:[
+  ["car","Машин, тээвэр",/машин|мотоцикл|онгоц|галт тэрэг|drone|дрон|трактор/],
+  ["doll","Хүүхэлдэй",/хүүхэлдэй|барби|кукла|labubu/],
+  ["plush","Чихмэл тоглоом",/чихмэл|зөөлөн тоглоом|мишок/],
+  ["build","Барилга, пазл",/барилга|лего|lego|пазл|puzzle|эвлүүлдэг|конструктор|блок/],
+  ["robo","Робот, баатар",/робот|баатар|трансформер|динозавр|dino/],
+  ["play","Спорт, гадаа тоглоом",/буу|бөмбөг|скүүтер|теннис|биллярд|дугуй|самбар/],
+  ["wat","Усан, хийлдэг",/усан|хийлдэг|intex|бассейн/],
+  ["toth","Бусад",/./,true]]},
+ school:{n:"Хичээлийн хэрэглэл",L:[
+  ["note","Дэвтэр, ном",/дэвтэр|(^| )ном( |$)|тэмдэглэл|блокнот|colouring/],
+  ["pen","Үзэг, харандаа",/харандаа|(^| )бал( |$)|үзэг|маркер|marker|тодруулагч|фломастер/],
+  ["art","Будаг, цавуу, баллуур",/будаг|пластилин|цавуу|баллуур|скоч|glue/],
+  ["sbag","Үүргэвч, пенал",/үүргэвч|пенал|пиналь|цүнх/],
+  ["soth","Бусад",/./,true]]}
+};
+/* харах хэсэг (цэсний ангилал): хэн / юу */
+const VIEWS={
+  women:{n:"Эмэгтэй",gr:["cl","sh","ac"],in:x=>x.dp==="women"},
+  men:{n:"Эрэгтэй",gr:["cl","sh","ac"],in:x=>x.dp==="men"},
+  kids:{n:"Хүүхэд",gr:["cl","sh","ac"],in:x=>x.dp==="kids",seg:[["girls","Охид"],["boys","Хөвгүүд"],["baby","Нярай"]],sg:x=>x.sg},
+  shoes:{n:"Гутал",gr:["sh"],in:x=>x.gr==="sh",seg:[["women","Эмэгтэй"],["men","Эрэгтэй"],["kids","Хүүхэд"]],sg:x=>x.dp},
+  acc:{n:"Аксессуар, цүнх",gr:["ac"],in:x=>x.gr==="ac",seg:[["women","Эмэгтэй"],["men","Эрэгтэй"],["kids","Хүүхэд"]],sg:x=>x.dp},
+  toys:{n:"Тоглоом",gr:["toys"],in:x=>x.c==="toys"},
+  home:{n:"Гэр ахуй",gr:["home"],in:x=>x.c==="home"},
+  school:{n:"Хичээлийн хэрэглэл",gr:["school"],in:x=>x.c==="school"},
+  beauty:{n:"Гоо сайхан",gr:[],in:x=>x.c==="beauty"},
+  gift:{n:"Бэлэг, баярын бараа",gr:[],in:x=>x.c==="gift"}
+};
+/* харуулах дараалал (тааруулах дарааллаас тусдаа) */
+const TORD={cl:["outer","knit","hood","shirt","tee","body","dress","skirt","jeans","pants","leg","shorts","set","sport","snow","sleep","under","swim","blazer","oth"],
+  sh:["snk","boot","snd","flat","shoe"],ac:["bag","hat","glov","sock","jew","hair","belt","acc"]};
+const tList=g=>{const L=TAX[g].L,O=TORD[g];return O?L.slice().sort((a,b)=>O.indexOf(a[0])-O.indexOf(b[0])):L};
+const TYN={};Object.entries(TAX).forEach(([g,G])=>G.L.forEach(r=>{TYN[r[0]]={n:r[1],g}}));
+const DEPW={kids:/охид|охин|охины|хөвгүүд|хөвгүүн|хүүхэд|хүүхдийн|нярай|baby|kids/,men:/эрэгтэй/,women:/эмэгтэй/};
+function taxHit(L,n){let best=null,bi=1e9,gen=null;for(const r of L){const m=r[2].exec(n);if(!m)continue;if(r[3]){if(!gen)gen=r;continue}if(m.index<bi){bi=m.index;best=r}}return best?{r:best,i:bi}:gen?{r:gen,i:1e8}:null}
+function classify(x){
+  const n=" "+String(x.n||"").toLowerCase()+" ",c=x.c;let gr=null,ty=null,dp=null,sg=null;
+  if(["women","men","kids","shoes","acc"].includes(c)){
+    const C=["sh","ac","cl"].map(g=>[g,taxHit(TAX[g].L,n)]).filter(a=>a[1]);
+    const pref=c==="shoes"?"sh":c==="acc"?"ac":null;
+    let pick=(pref&&C.find(a=>a[0]===pref))||C.sort((a,b)=>a[1].i-b[1].i)[0];
+    if(pick){gr=pick[0];ty=pick[1].r[0]}
+    else if(pref){gr=pref;ty=pref==="sh"?"shoe":"acc"}
+    else{gr="cl";ty="oth"}
+    dp=["women","men","kids"].includes(c)?c:DEPW.kids.test(n)?"kids":DEPW.men.test(n)?"men":DEPW.women.test(n)?"women":null;
+    if(dp==="kids"){sg=/нярай|baby|newborn/.test(n)?"baby":/охид|охин|охины|girl/.test(n)?"girls":/хөвгүүд|хөвгүүн|boy/.test(n)?"boys":null;
+      if(!sg){const ns=(x.sz||[]).map(s=>parseInt(s[0],10)).filter(v=>v>=44&&v<=200);if(ns.length&&Math.max(...ns)<=86)sg="baby"}}
+  }else if(TAX[c]){gr=c;const h=taxHit(TAX[c].L,n);ty=h?h.r[0]:TAX[c].L[TAX[c].L.length-1][0]}
+  x.gr=gr;x.ty=ty;x.dp=dp;x.sg=sg;
+}
+/* «t» = дэд ангилал эсвэл «g-cl» (бүх хувцас) гэх мэт бүлэг */
+function navFilter(view,seg,t){const V=VIEWS[view];if(!V)return {all:[],segL:[],L:[]};
+  const all=DATA.items.filter(V.in),segL=seg&&V.sg?all.filter(x=>V.sg(x)===seg):all;
+  const L=!t?segL:t.startsWith("g-")?segL.filter(x=>x.gr===t.slice(2)):segL.filter(x=>x.ty===t);
+  return {all,segL,L};}
+const navHref=(view,seg,t)=>"#/c/"+view+(seg||t?"/"+(seg||"_"):"")+(t?"/"+t:"");
+function navLabel(view,seg,t){const V=VIEWS[view]||{n:"Ангилал"},s=seg&&V.seg?(V.seg.find(a=>a[0]===seg)||[])[1]:"",
+  tn=!t?"":t.startsWith("g-")?(TAX[t.slice(2)]||{}).n:(TYN[t]||{}).n;return {v:V.n,s:s||"",t:tn||""}}
+/* зүүн талын ангиллын мод (компьютер) ба дээд талын товч (утас) */
+function navTree(view,seg,t){
+  const V=VIEWS[view];if(!V)return {side:"",top:""};
+  const live=x=>!LF.stock||stockOf(x)>0,{all,segL}=navFilter(view,seg,"");
+  const cnt=(arr,f)=>arr.reduce((a,x)=>a+(live(x)&&f(x)?1:0),0);
+  let side='<div class="fg tree"><h4>Ангилал</h4>',top="";
+  if(V.seg){const segs=V.seg.map(([k,n])=>[k,n,cnt(all,x=>V.sg(x)===k)]).filter(a=>a[2]);
+    if(segs.length){side+='<div class="tsegs"><a class="'+(!seg?"on":"")+'" href="'+navHref(view,"",t)+'">Бүгд</a>'+segs.map(([k,n])=>'<a class="'+(seg===k?"on":"")+'" href="'+navHref(view,k,t)+'">'+esc(n)+'</a>').join("")+'</div>';
+      top+='<div class="subnav segs"><a class="'+(!seg?"on":"")+'" href="'+navHref(view,"",t)+'">Бүгд</a>'+segs.map(([k,n,c])=>'<a class="'+(seg===k?"on":"")+'" href="'+navHref(view,k,t)+'">'+esc(n)+'</a>').join("")+'</div>'}}
+  side+='<a class="tall'+(!t?" on":"")+'" href="'+navHref(view,seg,"")+'">Бүгд<span class="n">'+cnt(segL,()=>1)+'</span></a>';
+  const chips=[];
+  V.gr.forEach(g=>{const G=TAX[g];if(!G)return;const ts=tList(g).map(r=>[r[0],r[1],cnt(segL,x=>x.ty===r[0])]).filter(a=>a[2]);if(!ts.length)return;
+    const gn=cnt(segL,x=>x.gr===g);
+    if(V.gr.length>1)side+='<a class="tgrp'+(t==="g-"+g?" on":"")+'" href="'+navHref(view,seg,"g-"+g)+'">'+esc(G.n)+'<span class="n">'+gn+'</span></a>';
+    side+=ts.map(([k,n,c])=>'<a class="tty'+(V.gr.length>1?" in":"")+(t===k?" on":"")+'" href="'+navHref(view,seg,k)+'">'+esc(n)+'<span class="n">'+c+'</span></a>').join("");
+    if(V.gr.length>1&&g!=="cl")chips.push([ "g-"+g,G.n]);else ts.forEach(a=>chips.push([a[0],a[1]]))});
+  side+='</div>';
+  if(chips.length>1)top+='<div class="subnav"><a class="'+(!t?"on":"")+'" href="'+navHref(view,seg,"")+'">Бүгд</a>'+chips.map(([k,n])=>'<a class="'+(t===k||(TYN[t]&&"g-"+TYN[t].g===k&&k!=="g-cl")?"on":"")+'" href="'+navHref(view,seg,k)+'">'+esc(n)+'</a>').join("")+'</div>';
+  return {side,top};
+}
+/* цэсний дэд жагсаалт (мега цэс, утасны цэс, «Ангилал» хуудас) */
+function navGroups(view){const V=VIEWS[view];if(!V)return [];const all=DATA.items.filter(x=>V.in(x)&&stockOf(x)>0),out=[];
+  if(V.seg){const s=V.seg.map(([k,n])=>[navHref(view,k,""),n,all.filter(x=>V.sg(x)===k).length]).filter(a=>a[2]);if(s.length)out.push([view==="kids"?"Хэнд":"Хэнд зориулсан",s])}
+  V.gr.forEach(g=>{const G=TAX[g];if(!G)return;const ts=tList(g).map(r=>[navHref(view,"",r[0]),r[1],all.filter(x=>x.ty===r[0]).length]).filter(a=>a[2]);if(ts.length)out.push([G.n,ts,navHref(view,"","g-"+g)])});
+  return out}
+
 /* ------------------------------ utils ------------------------------ */
 const $ = id => document.getElementById(id);
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -507,10 +683,10 @@ function demoCatalog(){
     ["men","CROPP","Пуховик куртка",229900,149900,"M L XL","🧥",1],
     ["men","SINSAY","Футболк, 2 ширхэгтэй",29900,19900,"S M L XL","👕",1],
     ["men","RESERVED","Сүлжмэл свитер, ноостой",129900,99900,"M L XL","🧶",1],
-    ["kids","SINSAY","Хүүхдийн куртка, дулаан",79900,49900,"104 110 116 122 128","🧥",1],
-    ["kids","RESERVED","Хүүхдийн даашинз",59900,59900,"98 104 110 116","👗",1],
-    ["kids","SINSAY","Хүүхдийн спорт костюм",49900,29900,"110 116 122 128 134","🧸",1],
-    ["kids","SINSAY","Нярайн боди, 3 ширхэг",29900,19900,"62 68 74 80","🍼",1],
+    ["kids","SINSAY","Куртик дулаан Хөвгүүд",79900,49900,"104 110 116 122 128","🧥",1],
+    ["kids","RESERVED","Даашинз Охид",59900,59900,"98 104 110 116","👗",1],
+    ["kids","SINSAY","Тамирын хослол Охид",49900,29900,"110 116 122 128 134","🧸",1],
+    ["kids","SINSAY","Боди 3 ширхэг Нярай",29900,19900,"62 68 74 80","🍼",1],
     ["shoes","SINSAY","Эмэгтэй пүүз, цагаан",59900,39900,"36 37 38 39 40","👟",1],
     ["shoes","RESERVED","Савхин гутал, эмэгтэй",189900,129900,"36 37 38 39","👢",1],
     ["shoes","CROPP","Эрэгтэй пүүз",89900,89900,"40 41 42 43 44","👟",1],
@@ -556,6 +732,7 @@ async function loadCatalog(){
   DATA.items = cat.items.map((x,i)=>Object.assign({t:TONES[i%TONES.length], img:[], sz:[]}, x));
   DATA.promos = cat.promos||[];
   if(cat.zones && cat.zones.length) DATA.zones = cat.zones.map((z,i)=>({id:String(i), name:z.n, fee:z.p, desc:CONFIG.zoneDesc[z.n]||""}));
+  DATA.items.forEach(x=>{try{classify(x)}catch(e){}});
   DATA.byM = new Map(DATA.items.map(x=>[x.m,x]));
   $("demoBar").classList.toggle("hide", DATA.mode==="live");
   $("strip").innerHTML = '<span class="hm">Улаанбаатар хотод хүргэлт</span><span class="om">Хүргэлт</span> <b>'+money(Math.min(...DATA.zones.map(z=>z.fee)))+'</b>-өөс<span class="hm"> · 48 цагт</span> · Лавлах <b>'+esc(CONFIG.phone)+'</b>';
@@ -684,13 +861,14 @@ function cardHtml(it){
 }
 const grid = L => L.length ? '<div class="grid">'+L.slice(0,LIMIT.n).map(cardHtml).join("")+'</div>'+(L.length>LIMIT.n?'<div style="text-align:center;margin:26px 0"><button class="btn ghost" id="more">Цааш үзэх ('+(L.length-LIMIT.n)+')</button></div>':'') : '<div class="empty">Энэ шүүлтүүрээр бараа олдсонгүй.</div>';
 const LIMIT={n:48};
-const catsWith = ()=>CATS.filter(c=>DATA.items.some(x=>x.c===c.id&&stockOf(x)>0));
+const catsWith = ()=>CATS.filter(c=>VIEWS[c.id]&&DATA.items.some(x=>VIEWS[c.id].in(x)&&stockOf(x)>0));
 
 /* 24.53: зурагтай бараа эхэнд */
 const hasImg=x=>x&&x.img&&x.img.length?1:0, imgFirst=f=>(a,b)=>(hasImg(b)-hasImg(a))||f(a,b);
 /* listing with filters */
 let LF={brands:[],sizes:[],min:"",max:"",sort:"new",stock:true};
-function vList(title, base, crumb){
+function vList(title, base, crumb, nav){
+  const NT=nav?navTree(nav.view,nav.seg,nav.t):{side:"",top:""};
   const brands=[...new Set(base.map(x=>x.b))].sort();
   const sizes=[...new Set(base.flatMap(x=>x.sz.map(s=>s[0])).filter(s=>s!=="—"))].sort((a,b)=>String(a).localeCompare(String(b),"mn",{numeric:true}));
   const U=new Map(base.map(x=>[x.m,unitInfo(x)]));
@@ -701,25 +879,26 @@ function vList(title, base, crumb){
   const S={new:(a,b)=>((b.at||"")>(a.at||"")?1:(b.at||"")<(a.at||"")?-1:0),cheap:(a,b)=>pr(a)-pr(b),exp:(a,b)=>pr(b)-pr(a),sale:(a,b)=>dc(b)-dc(a)};
   L.sort(imgFirst(S[LF.sort]||S.new));
   const af=[...LF.brands.map(b=>["brand",b,b]),...LF.sizes.map(s=>["size",s,"Хэмжээ "+s]),...(LF.min?[["min","","≥ "+money(+LF.min)]]:[]),...(LF.max?[["max","","≤ "+money(+LF.max)]]:[])];
-  return '<div class="crumbs"><a href="#/">Нүүр</a> / '+esc(crumb||title)+'</div>'+
-  '<div class="lh"><div><h1>'+esc(title)+'</h1><div class="muted small">'+L.length+' бараа</div></div>'+
+  return (nav?nav.crumbs:'<div class="crumbs"><a href="#/">Нүүр</a> / '+esc(crumb||title)+'</div>')+
+  '<div class="lh"><div><h1>'+esc(title)+'</h1><div class="muted small">'+(nav&&nav.sub?esc(nav.sub)+' · ':'')+L.length+' бараа</div></div>'+
     '<div class="tbar"><button class="btn ghost fbtn" id="fOpen" style="height:38px">Шүүлтүүр'+(af.length?' ('+af.length+')':'')+'</button>'+
     '<select class="sel" id="fSort"><option value="new">Шинэ эхэндээ</option><option value="cheap">Хямд нь эхэндээ</option><option value="exp">Үнэтэй нь эхэндээ</option><option value="sale">Хямдрал ихтэй</option></select></div></div>'+
   '<div class="lay"><aside class="flt" id="flt">'+
-    '<div class="fclose"><h3>Шүүлтүүр</h3><button class="hic" id="fClose">✕</button></div>'+
+    '<div class="fclose"><h3>Шүүлтүүр</h3><button class="hic" id="fClose">✕</button></div>'+NT.side+
     (brands.length>1?'<div class="fg"><h4>Брэнд</h4>'+brands.map(b=>'<label class="chk"><input type="checkbox" data-fb="'+esc(b)+'"'+(LF.brands.includes(b)?' checked':'')+'>'+esc(b)+'<span class="n">'+base.filter(x=>x.b===b).length+'</span></label>').join("")+'</div>':'')+
     (sizes.length?'<div class="fg"><h4>Хэмжээ</h4><div class="chips">'+sizes.map(s=>'<button class="chip'+(LF.sizes.includes(s)?' on':'')+'" data-fs="'+esc(s)+'">'+esc(s)+'</button>').join("")+'</div></div>':'')+
     '<div class="fg"><h4>Үнэ (₮)</h4><div class="prc"><input id="fMin" inputmode="numeric" placeholder="Доод" value="'+esc(LF.min)+'"><span>–</span><input id="fMax" inputmode="numeric" placeholder="Дээд" value="'+esc(LF.max)+'"></div></div>'+
     '<div class="fg"><label class="chk"><input type="checkbox" id="fStock"'+(LF.stock?' checked':'')+'>Зөвхөн бэлэн байгаа</label></div>'+
     (af.length?'<div class="fg"><button class="btn ghost block" id="fReset" style="height:40px">Шүүлтүүр цэвэрлэх</button></div>':'')+
     '<div class="fapply"><button class="btn block" id="fDone">'+L.length+' бараа харах</button></div>'+
-  '</aside><div>'+
+  '</aside><div>'+NT.top+
     (af.length?'<div class="active-f">'+af.map(a=>'<button data-rm="'+a[0]+'|'+esc(a[1])+'">'+esc(a[2])+' ✕</button>').join("")+'</div>':'')+
     grid(L)+'</div></div>';
 }
 function bindList(){
   if($("more")){$("more").onclick=()=>{LIMIT.n+=48;route(true)};
     if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();LIMIT.n+=48;route(true)}},{rootMargin:"700px"});io.observe($("more"))}}
+  document.querySelectorAll(".subnav a.on").forEach(a=>{const b=a.parentNode;b.scrollLeft=Math.max(0,a.offsetLeft-b.clientWidth/2+a.offsetWidth/2)});
   const s=$("fSort"); if(!s) return; s.value=LF.sort; s.onchange=()=>{LF.sort=s.value;route()};
   document.querySelectorAll("[data-fb]").forEach(e=>e.onchange=()=>{const b=e.dataset.fb;LF.brands=e.checked?[...LF.brands,b]:LF.brands.filter(x=>x!==b);route(true)});
   document.querySelectorAll("[data-fs]").forEach(e=>e.onclick=()=>{const v=e.dataset.fs;LF.sizes=LF.sizes.includes(v)?LF.sizes.filter(x=>x!==v):[...LF.sizes,v];route(true)});
@@ -994,10 +1173,10 @@ function vGift(){return '<div class="crumbs"><a href="#/">Нүүр</a> / Бэл�
 const RT={
   toQ(path){const p=String(path||"").replace(/^#?\/?/,"").split("/"),k=p[0],v=p.slice(1).join("/");
     if(!k)return location.pathname;
-    if(k==="p")return "?p="+v; if(k==="c")return "?c="+v; if(k==="b")return "?b="+v; if(k==="search")return "?q="+v;
+    if(k==="p")return "?p="+v; if(k==="c")return "?c="+p[1]+(p[2]&&p[2]!=="_"?"&s="+p[2]:"")+(p[3]?"&t="+p[3]:""); if(k==="b")return "?b="+v; if(k==="search")return "?q="+v;
     if(k==="order")return "?order="+v; if(k==="info")return "?info="+v; return "?v="+k;},
   cur(){const u=new URLSearchParams(location.search),e=encodeURIComponent;
-    if(u.get("p"))return "#/p/"+e(u.get("p")); if(u.get("c"))return "#/c/"+e(u.get("c")); if(u.get("b"))return "#/b/"+e(u.get("b"));
+    if(u.get("p"))return "#/p/"+e(u.get("p")); if(u.get("c")){const sg=u.get("s")||"",t=u.get("t")||"";return "#/c/"+e(u.get("c"))+(sg||t?"/"+(e(sg)||"_"):"")+(t?"/"+e(t):"")} if(u.get("b"))return "#/b/"+e(u.get("b"));
     if(u.has("q"))return "#/search/"+e(u.get("q")); if(u.get("order"))return "#/order/"+e(u.get("order")); if(u.get("info"))return "#/info/"+e(u.get("info"));
     if(u.get("v"))return "#/"+u.get("v"); return "#/";}
 };
@@ -1022,7 +1201,8 @@ function metaFor(p){
     return setMeta(it.n+" — "+it.b+" | VIVI",it.b+" "+it.n+". Үнэ "+money(u.price)+(u.old>u.price?" (хуучин үнэ "+money(u.old)+")":"")+". Улаанбаатарт 48 цагт хүргэнэ.",img,
       {"@context":"https://schema.org","@type":"Product",name:it.n,brand:{"@type":"Brand",name:it.b},sku:it.mo||it.m,image:img?[absUrl(img)]:undefined,description:it.d||undefined,
        offers:{"@type":"Offer",priceCurrency:"MNT",price:u.price,availability:stockOf(it)>0?"https://schema.org/InStock":"https://schema.org/OutOfStock",url:location.href}})}}
-  if(p[0]==="c"){const c=CATS.find(x=>x.id===p[1]);if(c)return setMeta(c.name+" | VIVI онлайн дэлгүүр",c.name+" — дэлхийн брэндийн бараа хямд үнээр. Улаанбаатарт хүргэлттэй.")}
+  if(p[0]==="c"&&VIEWS[p[1]]){const lb=navLabel(p[1],p[2]&&p[2]!=="_"?p[2]:"",p[3]||""),nm=[lb.t,lb.s,lb.v].filter(Boolean).join(" — ");
+    return setMeta(nm+" | VIVI онлайн дэлгүүр",nm+" — SINSAY, RESERVED, MOHITO, CROPP, HOUSE брэндийн бараа хямд үнээр. Улаанбаатарт 48 цагт хүргэнэ.")}
   if(p[0]==="b")return setMeta(p[1]+" | VIVI онлайн дэлгүүр",p[1]+" брэндийн бараа VIVI онлайн дэлгүүрт. Улаанбаатарт хүргэлттэй.");
   if(p[0]==="info"&&INFO[p[1]])return setMeta(INFO[p[1]][0]+" | VIVI",INFO[p[1]][0]+" — VIVI Great Brands");
   const T={sale:"Онцгой хямдрал",new:"Шинээр ирсэн",brands:"Брендүүд",saved:"Хадгалсан бараа",checkout:"Захиалга",track:"Захиалга шалгах",giftcard:"Бэлгийн карт",cats:"Ангилал",search:"Хайлт"};
@@ -1032,7 +1212,7 @@ function metaFor(p){
 
 /* ------------------------------ хайлт, санал болголт ------------------------------ */
 let SIDX=null;
-function sText(x){if(!x._s)x._s=norm(x.n+" "+x.b+" "+(x.mo||"")+" "+((CATS.find(c=>c.id===x.c)||{}).name||""));return x._s}
+function sText(x){if(!x._s)x._s=norm(x.n+" "+x.b+" "+(x.mo||"")+" "+((CATS.find(c=>c.id===x.c)||{}).name||"")+" "+((TYN[x.ty]||{}).n||"")+" "+((VIEWS[x.dp]||{}).n||""));return x._s}
 function sMatch(q){const t=norm(q).trim().split(/\s+/).filter(Boolean);return t.length?DATA.items.filter(x=>{const s=sText(x);return t.every(w=>s.includes(w))}):[]}
 const RECS={get:()=>store.get("rs",[]),add(q){q=String(q||"").trim();if(!q)return;store.set("rs",[q,...RECS.get().filter(x=>x!==q)].slice(0,6))}};
 let SG={act:-1};
@@ -1048,7 +1228,8 @@ function showSugg(){
     const cats=catsWith().filter(c=>norm(c.name).includes(nq)).slice(0,3);
     const brands=[...new Set(DATA.items.map(x=>x.b))].filter(b=>norm(b).includes(nq)).slice(0,3);
     const all=sMatch(q).filter(x=>stockOf(x)>0),prods=all.slice().sort(imgFirst(()=>0)).slice(0,6);
-    if(cats.length)h+='<h5>Ангилал</h5>'+cats.map(c=>'<a href="#/c/'+c.id+'">'+c.ic+' '+esc(c.name)+'</a>').join("");
+    const sub=[];["women","men","kids","shoes","acc","toys","home","school"].forEach(v=>{if(!VIEWS[v])return;navGroups(v).forEach(g=>g[1].forEach(a=>{if(a[0].includes("/_/")&&norm(a[1]).includes(nq))sub.push([a[0],VIEWS[v].n+" › "+a[1],a[2]])}))});
+    if(cats.length||sub.length)h+='<h5>Ангилал</h5>'+cats.map(c=>'<a href="#/c/'+c.id+'">'+c.ic+' '+esc(c.name)+'</a>').join("")+sub.sort((a,b)=>b[2]-a[2]).slice(0,4).map(a=>'<a href="'+a[0]+'">📂 '+esc(a[1])+'<span class="pp2 muted">'+a[2]+'</span></a>').join("");
     if(brands.length)h+='<h5>Брэнд</h5>'+brands.map(b=>'<a href="#/b/'+encodeURIComponent(b)+'"><b style="letter-spacing:.06em">'+esc(b)+'</b></a>').join("");
     if(prods.length)h+='<h5>Бараа</h5>'+prods.map(it=>{const u=unitInfo(it);return '<a href="#/p/'+encodeURIComponent(it.m)+'">'+thumb(it)+'<span><span class="xs muted" style="display:block;letter-spacing:.06em">'+esc(it.b)+'</span>'+esc(it.n)+'</span><span class="pp2'+(u.old>u.price?' sale':'')+'">'+money(u.price)+'</span></a>'}).join("");
     h+=all.length?'<a class="all" href="#/search/'+encodeURIComponent(q)+'" data-q="'+esc(q)+'">Бүх үр дүн ('+all.length+') →</a>':'<div class="muted small" style="padding:12px 14px">“'+esc(q)+'” гэсэн бараа олдсонгүй</div>';
@@ -1074,7 +1255,7 @@ function vHome(){
   const rec=RECENT.map(m=>DATA.byM.get(m)).filter(Boolean).slice(0,8);
   const row=(t,h,arr)=>arr.length?'<section class="sec"><div class="sech"><h2>'+t+'</h2><a href="'+h+'">Бүгдийг үзэх</a></div><div class="row">'+arr.map(cardHtml).join("")+'</div></section>':"";
   const act=DATA.promos.filter(promoOn),cw=catsWith();
-  const byCat=id=>L.filter(x=>x.c===id).sort(imgFirst(()=>0));
+  const byCat=id=>L.filter(VIEWS[id].in).sort(imgFirst(()=>0));
   // баннер: урамшуулал/шинэ + 3 ангилал, барааны жинхэнэ зургаар
   const T=[];
   if(act.length&&sale.length)T.push(["big",act[0].name,"Урамшуулалтай бараа","#/sale",pickImg(sale),"#b3262e"]);
@@ -1093,11 +1274,14 @@ function vHome(){
 function brandStrip(){const B={};DATA.items.filter(x=>stockOf(x)>0).forEach(x=>{B[x.b]=(B[x.b]||0)+1});const k=Object.keys(B).sort((a,b)=>B[b]-B[a]).slice(0,10);
   return k.length>1?'<section class="sec"><div class="sech"><h2>Брендүүд</h2><a href="#/brands">Бүгдийг үзэх</a></div><div class="brands">'+k.map(b=>'<a href="#/b/'+encodeURIComponent(b)+'">'+esc(b)+'</a>').join("")+'</div></section>':""}
 function vCats(){
-  const cw=catsWith(),n=id=>DATA.items.filter(x=>x.c===id&&stockOf(x)>0).length;
+  const cw=catsWith(),n=id=>DATA.items.filter(x=>VIEWS[id].in(x)&&stockOf(x)>0).length;
   return '<div class="lh" style="margin-top:16px"><h1>Ангилал</h1></div><div class="catlist">'+
-    '<a href="#/new">✨ Шинээр ирсэн</a><a href="#/sale" class="sale">🔥 Онцгой хямдрал</a>'+
-    cw.map(c=>'<a href="#/c/'+c.id+'">'+c.ic+' '+esc(c.name)+'<span class="n">'+n(c.id)+'</span></a>').join("")+
-    '<a href="#/brands">🏷️ Брендүүд</a><a href="#/giftcard">🎁 Бэлгийн карт</a></div>'+
+    '<a href="#/new">✨ Шинээр ирсэн</a><a href="#/sale" class="sale">🔥 Онцгой хямдрал</a></div>'+
+    '<div class="cacc">'+cw.map(c=>{const G=navGroups(c.id);
+      return G.length?'<details><summary>'+c.ic+' '+esc(c.name)+'<span class="n">'+n(c.id)+'</span></summary><div class="cin"><a class="b" href="#/c/'+c.id+'">Бүгдийг үзэх</a>'+
+        G.map(g=>'<h6>'+esc(g[0])+'</h6>'+g[1].map(a=>'<a href="'+a[0]+'">'+esc(a[1])+'<span class="n">'+a[2]+'</span></a>').join("")).join("")+'</div></details>'
+        :'<a class="one" href="#/c/'+c.id+'">'+c.ic+' '+esc(c.name)+'<span class="n">'+n(c.id)+'</span></a>'}).join("")+'</div>'+
+    '<div class="catlist"><a href="#/brands">🏷️ Брендүүд</a><a href="#/giftcard">🎁 Бэлгийн карт</a></div>'+
     '<h3 style="margin:26px 0 6px">Тусламж</h3><div class="catlist"><a href="#/track">📦 Захиалга шалгах</a><a href="#/info/delivery">🚚 Хүргэлт, буцаалтын нөхцөл</a><a href="#/info/faq">❓ Түгээмэл асуулт</a><a href="#/info/stores">📍 Салбарын хаяг байршил</a></div>'+helpHtml();
 }
 function helpHtml(){return '<div class="help"><span>Асуух зүйл байна уу?</span><a href="tel:77051818">📞 '+esc(CONFIG.phone)+'</a><a href="https://m.me/ViviGreatBrands" target="_blank" rel="noopener">💬 Messenger</a><span class="muted xs">Өдөр бүр 9:00–18:00</span></div>'}
@@ -1118,6 +1302,30 @@ function shareIt(it){const url=location.href,t=it.b+" "+it.n;
   if(navigator.share){navigator.share({title:t,url}).catch(()=>{});return}
   try{navigator.clipboard.writeText(url).then(()=>toast("Холбоос хуулагдлаа"),()=>toast(url))}catch(e){toast(url)}}
 
+
+/* ------------------------------ 25.2: мега цэс (компьютер) ба утасны цэсний дэд ангилал ------------------------------ */
+function megaHtml(view){const G=navGroups(view);if(!G.length)return "";
+  return '<div class="wrap mg"><div class="mcols">'+G.map(g=>'<div class="mcol'+(g[1].length>9?' w2':'')+'"><h6>'+(g[2]?'<a href="'+g[2]+'">'+esc(g[0])+'</a>':esc(g[0]))+'</h6>'+g[1].map(a=>'<a href="'+a[0]+'">'+esc(a[1])+'</a>').join("")+'</div>').join("")+
+    '</div><a class="mall" href="#/c/'+view+'">Бүх '+esc(VIEWS[view].n.toLowerCase())+' →</a></div>'}
+function buildMega(){
+  const M=$("mega"),hdr=document.querySelector("header.top");if(!M||!hdr)return;let tm=0,cur="";
+  const show=v=>{clearTimeout(tm);if(v===cur&&!M.classList.contains("hide"))return;const h=megaHtml(v);if(!h){hide();return}cur=v;M.innerHTML=h;fixLinks(M);M.classList.remove("hide");
+    $("menu").querySelectorAll("a").forEach(a=>a.classList.toggle("hov",a.dataset.mega===v))};
+  const hide=()=>{M.classList.add("hide");cur="";$("menu").querySelectorAll("a.hov").forEach(a=>a.classList.remove("hov"))};
+  $("menu").querySelectorAll("a").forEach(a=>{const m=/^#\/c\/(\w+)$/.exec(a.dataset.r||"");if(m&&VIEWS[m[1]]&&navGroups(m[1]).length)a.dataset.mega=m[1];
+    a.addEventListener("mouseenter",()=>{if(!matchMedia("(hover:hover) and (min-width:1001px)").matches)return;if(a.dataset.mega)tm=setTimeout(()=>show(a.dataset.mega),120);else{clearTimeout(tm);tm=setTimeout(hide,120)}});
+    a.addEventListener("mouseleave",()=>clearTimeout(tm))});
+  hdr.addEventListener("mouseleave",()=>{clearTimeout(tm);tm=setTimeout(hide,180)});
+  M.addEventListener("mouseenter",()=>clearTimeout(tm));
+  M.addEventListener("click",e=>{if(e.target.closest("a"))hide()});
+  window.addEventListener("scroll",()=>{if(!M.classList.contains("hide"))hide()},{passive:true});
+  // утасны цэс: ангилал бүр нээгддэг
+  $("mnav").querySelectorAll("a").forEach(a=>{const m=/^#\/c\/(\w+)$/.exec(a.dataset.r||"");if(!m||!VIEWS[m[1]])return;const G=navGroups(m[1]);if(!G.length)return;
+    const d=document.createElement("details");d.className="macc";
+    d.innerHTML='<summary>'+esc(a.textContent)+'</summary><div class="cin"><a class="b" href="#/c/'+m[1]+'">Бүгдийг үзэх</a>'+G.map(g=>'<h6>'+esc(g[0])+'</h6>'+g[1].map(x=>'<a href="'+x[0]+'">'+esc(x[1])+'<span class="n">'+x[2]+'</span></a>').join("")).join("")+'</div>';
+    a.replaceWith(d)});
+  fixLinks($("mnav"));
+}
 /* ------------------------------ router ------------------------------ */
 let LASTR="";
 function route(keepFilter){
@@ -1125,7 +1333,7 @@ function route(keepFilter){
   pbarOff(); hideSugg();
   const key=p[0]+"/"+(p[1]||"");
   if(key!==LASTR && !keepFilter){ if(!["c","b","new","sale","search"].includes(p[0])||LASTR.split("/")[0]!==p[0]||LASTR!==key) LF={brands:[],sizes:[],min:"",max:"",sort:LF.sort,stock:true}; }
-  if(key!==LASTR && !keepFilter) LIMIT.n=48;
+  if(h!==route.lh && !keepFilter) LIMIT.n=48; route.lh=h;
   route.keepF = keepFilter===true && document.getElementById("flt") && $("flt").classList.contains("on");
   const sy=keepFilter?window.scrollY:0;
   LASTR=key;
@@ -1133,7 +1341,12 @@ function route(keepFilter){
   const A=DATA.items;
   if(DATA.err&&!DATA.items.length&&!["info","track","order"].includes(p[0])) html='<div class="empty" style="padding:90px 20px"><h2 style="margin-bottom:8px">Түр хүлээнэ үү</h2>Барааны мэдээллийг ачаалж чадсангүй. Хуудсаа дахин ачаална уу. Лавлах: '+esc(CONFIG.phone)+'</div>';
   else if(!p[0]) html=vHome();
-  else if(p[0]==="c"){const c=CATS.find(x=>x.id===p[1]);html=vList(c?c.name:"Ангилал",A.filter(x=>x.c===p[1]))}
+  else if(p[0]==="c"){const view=p[1],seg=p[2]&&p[2]!=="_"?p[2]:"",t=p[3]||"",lb=navLabel(view,seg,t);
+    if(!VIEWS[view]) html='<div class="empty">Ангилал олдсонгүй.</div>';
+    else{const F=navFilter(view,seg,t),cr=[['#/c/'+view,lb.v]];if(lb.s)cr.push([navHref(view,seg,""),lb.s]);if(lb.t)cr.push(["",lb.t]);
+      const crumbs='<div class="crumbs"><a href="#/">Нүүр</a>'+cr.map((c,i)=>' / '+(i<cr.length-1?'<a href="'+c[0]+'">'+esc(c[1])+'</a>':esc(c[1]))).join("")+'</div>';
+      const title=lb.t?(lb.t):(lb.s?lb.s:lb.v),sub=lb.t?[lb.v,lb.s].filter(Boolean).join(" · "):lb.s?lb.v:"";
+      html=vList(title,F.L,"",{view,seg,t,crumbs,sub})}}
   else if(p[0]==="b") html=vList(p[1],A.filter(x=>x.b===p[1]),"Брендүүд / "+p[1]);
   else if(p[0]==="new") html=vList("Шинээр ирсэн",A.filter(x=>x.nw));
   else if(p[0]==="sale") html=vList("Онцгой хямдрал",A.filter(x=>x.o>x.p));
@@ -1193,6 +1406,7 @@ loadCatalog().then(()=>{
   $("menu").innerHTML=ml.map(m=>'<a href="'+m[0]+'"'+(m[2]?' class="'+m[2]+'"':'')+'>'+m[1]+'</a>').join("");
   $("mnav").querySelectorAll("a").forEach(a=>{const h=a.dataset.r||a.getAttribute("href");if(/^#\/c\//.test(h)&&!has.has(h.slice(4)))a.remove()});
   fixLinks(document);
+  try{buildMega()}catch(e){console.warn(e)}
   route();drawBadges()});
 </script>
 </body>
