@@ -584,7 +584,7 @@ const TAX={
 /* харах хэсэг (цэсний ангилал): хэн / юу */
 const VIEWS={
   women:{n:"Эмэгтэй",gr:["cl","sh","ac"],in:x=>x.dp==="women"},
-  men:{n:"Эрэгтэй",gr:["cl","sh","ac"],in:x=>x.dp==="men"},
+  men:{n:"Эрэгтэй",gr:["cl","sh","ac"],in:x=>x.dp==="men"||!!x.neu},
   kids:{n:"Хүүхэд",gr:["cl","sh","ac"],in:x=>x.dp==="kids",seg:[["girls","Охид"],["boys","Хөвгүүд"],["baby","Нярай"]],sg:x=>x.sg},
   shoes:{n:"Гутал",gr:["sh"],in:x=>x.gr==="sh",seg:[["women","Эмэгтэй"],["men","Эрэгтэй"],["kids","Хүүхэд"]],sg:x=>x.dp},
   acc:{n:"Аксессуар, цүнх",gr:["ac"],in:x=>x.gr==="ac",seg:[["women","Эмэгтэй"],["men","Эрэгтэй"],["kids","Хүүхэд"]],sg:x=>x.dp},
@@ -615,6 +615,7 @@ function classify(x){
       if(!sg){const ns=(x.sz||[]).map(s=>parseInt(s[0],10)).filter(v=>v>=44&&v<=200);if(ns.length&&Math.max(...ns)<=86)sg="baby"}}
   }else if(TAX[c]){gr=c;const h=taxHit(TAX[c].L,n);ty=h?h.r[0]:TAX[c].L[TAX[c].L.length-1][0]}
   x.gr=gr;x.ty=ty;x.dp=dp;x.sg=sg;
+  x.neu=!!(c==="women"&&gr==="cl"&&!/эмэгтэй|охид|охин|хүүхэд|нярай|хөвгүүд|хөвгүүн|baby|kids|girl|boy/.test(n));
 }
 /* «t» = дэд ангилал эсвэл «g-cl» (бүх хувцас) гэх мэт бүлэг */
 function navFilter(view,seg,t){const V=VIEWS[view];if(!V)return {all:[],segL:[],L:[]};
@@ -649,6 +650,39 @@ function navGroups(view){const V=VIEWS[view];if(!V)return [];const all=DATA.item
   if(V.seg){const s=V.seg.map(([k,n])=>[navHref(view,k,""),n,all.filter(x=>V.sg(x)===k).length]).filter(a=>a[2]);if(s.length)out.push([view==="kids"?"Хэнд":"Хэнд зориулсан",s])}
   V.gr.forEach(g=>{const G=TAX[g];if(!G)return;const ts=tList(g).map(r=>[navHref(view,"",r[0]),r[1],all.filter(x=>x.ty===r[0]).length]).filter(a=>a[2]);if(ts.length)out.push([G.n,ts,navHref(view,"","g-"+g)])});
   return out}
+
+/* ===== 25.3: LPP пүүрэр — Excel-ийн «Барааны дэд ангилал» → төрөл, «Барааны хүйс» → хүйс ===== */
+const LPPSUB={
+ "сулжмэл цамц":"knit","кардиган цамц":"knit","ноосон цамц":"knit","ховон сулжмэл цамц":"knit",
+ "цамц":"shirt","нимгэн цамц":"shirt",
+ "омд":"pants","тамирын омд":"sport","ретуз омд":"leg","дотуур омд":"under","жинсэн омд":"jeans","жинс":"jeans",
+ "жинсэн шорт":"shorts","шорт":"shorts","усны шорт":"swim","усны хувцас":"swim",
+ "подволк":"hood","фудболк":"hood","юудэнтэй цамц":"hood","футболк1":"tee","майк":"tee","топ":"tee",
+ "тамирын цамц":"sport","даашинз":"dress","юбка":"skirt","ретуз":"leg","трико":"leg","боди":"body",
+ "хурэм":"outer","нимгэн хурэм":"outer","савхин хурэм":"outer","жинсэн хурэм":"outer","хантааз":"outer",
+ "пальто":"outer","овлийн куртик":"outer","куртик":"outer","яак":"outer","жинсэн яак":"outer","цув":"outer","бомбер":"outer",
+ "пиджак":"blazer","унтлагын хувцас":"sleep","пажама":"sleep",
+ "дотуур хувцас":"under","хохний даруулга":"under",
+ "хуухдийн хослол":"set","хуухдийн сэт":"set","нярайн хувцас":"set","хувцас":"oth","2 хос":"oth","jumpsuit":"set",
+ "комбинзон":"snow",
+ "гэрийн бойтог":"snd","ботинк":"boot","турийтэй гутал":"boot","пууз":"snk","туфль":"flat","гутал":"shoe",
+ "бус":"belt","малгай":"hat","саравчтай малгай":"hat","малгай ороолт":"hat","оймс":"sock",
+ "бээлий":"glov","ороолт":"glov","хузуувч":"glov","чихэвч":"glov",
+ "толгойн гоел":"hair","усний боолт":"hair","турийвч":"bag","цунх":"bag","уургэвч":"bag",
+ "цагаан хэрэглэл":"kit","гал тогооны ком":"kit","аяга тавагны сет":"kit","сэрээ":"kit","хусуур":"kit",
+ "ширээний бутээлэг":"tex","дэр":"tex","хошиг":"tex","хонжил":"tex","паднус":"tex",
+ "наалт":"dec","чимэглэл":"dec","гацуур чимэглэл":"dec","хиймэл цэцэг":"dec",
+ "уут":"cln","нярайн хэрэгсэл":"hoth","maternity":"hoth","гоо сайхан":"hoth","бэлгийн уут":"hoth"
+};
+const LPPHU={"эмэгтэй":["women",""],"эрэгтэй":["men",""],"охид":["kids","girls"],"охидын":["kids","girls"],
+ "ховгууд":["kids","boys"],"ховгуудийн":["kids","boys"],"хуухэд":["kids",""],"хуухдийн":["kids",""],
+ "нярай":["kids","baby"],"unisex":["women","","uni"]};
+function lppApply(x){
+  const s=norm(String(x.sub||"")).trim(),h=norm(String(x.hu||"")).trim();
+  if(!s&&!h)return;
+  if(s&&LPPSUB[s]&&TYN[LPPSUB[s]]){x.ty=LPPSUB[s];x.gr=TYN[x.ty].g;x.src="lpp"}
+  if(h&&LPPHU[h]){const [dp,sg,uni]=LPPHU[h];x.dp=dp;x.sg=sg||null;x.uni=uni==="uni";x.neu=!!(x.uni&&x.gr==="cl")}
+}
 
 /* ------------------------------ utils ------------------------------ */
 const $ = id => document.getElementById(id);
@@ -732,7 +766,7 @@ async function loadCatalog(){
   DATA.items = cat.items.map((x,i)=>Object.assign({t:TONES[i%TONES.length], img:[], sz:[]}, x));
   DATA.promos = cat.promos||[];
   if(cat.zones && cat.zones.length) DATA.zones = cat.zones.map((z,i)=>({id:String(i), name:z.n, fee:z.p, desc:CONFIG.zoneDesc[z.n]||""}));
-  DATA.items.forEach(x=>{try{classify(x)}catch(e){}});
+  DATA.items.forEach(x=>{try{classify(x);lppApply(x)}catch(e){}});
   DATA.byM = new Map(DATA.items.map(x=>[x.m,x]));
   $("demoBar").classList.toggle("hide", DATA.mode==="live");
   $("strip").innerHTML = '<span class="hm">Улаанбаатар хотод хүргэлт</span><span class="om">Хүргэлт</span> <b>'+money(Math.min(...DATA.zones.map(z=>z.fee)))+'</b>-өөс<span class="hm"> · 48 цагт</span> · Лавлах <b>'+esc(CONFIG.phone)+'</b>';
