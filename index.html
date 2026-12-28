@@ -44,6 +44,10 @@ footer .logo .lg{height:30px}
 .search input:focus{border-color:var(--ink);background:#fff}
 .search svg{position:absolute;left:14px;top:12px}
 .hicons{display:flex;gap:4px;margin-left:auto}
+.hic .hl{display:none}
+@media (min-width:1001px){.hicons{gap:2px}.hicons .hic:not(.msearch){width:auto;min-width:64px;height:52px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 6px}
+  .hicons .hic:not(.msearch):hover{background:var(--soft)}.hic .hl{display:block;font-size:12px;color:var(--ink2);line-height:1}
+  .hicons .hic .badge{top:2px;right:12px}#bAcc .dot{right:18px;top:5px}}
 .hic{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
 .hic:hover{background:var(--soft)}
 .badge{position:absolute;top:3px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--sale);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
@@ -454,10 +458,10 @@ nav.menu a.hov{border-color:var(--ink)}
       </div>
       <div class="hicons">
         <button class="hic msearch" id="bSearch" aria-label="Хайх"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6.5"/><path d="M14 14l5 5"/></svg></button>
-        <a class="hic hdesk" href="#/track" aria-label="Захиалга шалгах" title="Захиалга шалгах"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h11v9H3zM14 9h3l3 3v3h-6"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/></svg></a>
-        <a class="hic hdesk" href="#/saved" aria-label="Хадгалсан"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10.5 18s-7-4.3-7-9.3A3.9 3.9 0 0 1 10.5 6a3.9 3.9 0 0 1 7 2.7c0 5-7 9.3-7 9.3z"/></svg><span class="badge hide" id="nSaved">0</span></a>
-        <button class="hic hide" id="bAcc" aria-label="Миний бүртгэл"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="7.5" r="3.6"/><path d="M3.5 18.5c1.2-3.4 3.9-5 7-5s5.8 1.6 7 5"/></svg><i class="dot"></i></button>
-        <button class="hic" id="bCart" aria-label="Сагс"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h13l-1 11H5z"/><path d="M7.5 7a3 3 0 0 1 6 0"/></svg><span class="badge hide" id="nCart">0</span></button>
+        <a class="hic hdesk" href="#/track" aria-label="Захиалга шалгах" title="Захиалга шалгах"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h11v9H3zM14 9h3l3 3v3h-6"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/></svg><span class="hl">Захиалга</span></a>
+        <a class="hic hdesk" href="#/saved" aria-label="Хадгалсан"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10.5 18s-7-4.3-7-9.3A3.9 3.9 0 0 1 10.5 6a3.9 3.9 0 0 1 7 2.7c0 5-7 9.3-7 9.3z"/></svg><span class="hl">Хадгалсан</span><span class="badge hide" id="nSaved">0</span></a>
+        <button class="hic" id="bAcc" aria-label="Миний бүртгэл"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="7.5" r="3.6"/><path d="M3.5 18.5c1.2-3.4 3.9-5 7-5s5.8 1.6 7 5"/></svg><span class="hl">Бүртгэл</span><i class="dot"></i></button>
+        <button class="hic" id="bCart" aria-label="Сагс"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h13l-1 11H5z"/><path d="M7.5 7a3 3 0 0 1 6 0"/></svg><span class="hl">Сагс</span><span class="badge hide" id="nCart">0</span></button>
       </div>
     </div>
     <nav class="menu" id="menu"></nav>
@@ -870,7 +874,7 @@ function accPrefill(){const P=ACC.prof;if(!P)return;let ch=false;
   [["name",P.name],["phone",P.phone],["phone2",P.phone2]].forEach(([k,v])=>{if(v&&!CO[k]){CO[k]=v;ch=true}});
   const A=P.addr;if(A&&!CO.addr&&!CO.district&&!CO.aimag){["area","district","khoroo","aimag","addr","note"].forEach(k=>{if(A[k]!=null)CO[k]=String(A[k])});ch=true}
   if(ch)store.set("co",CO)}
-function drawAcc(){const b=$("bAcc");if(!b)return;b.classList.toggle("hide",!CONFIG.cust);
+function drawAcc(){const b=$("bAcc");if(!b)return;
   b.classList.toggle("in",!!ACC.user);b.title=ACC.user?(ACC.prof&&ACC.prof.name||ACC.user.displayName||"Миний бүртгэл"):"Нэвтрэх";}
 function accErr(e){const c=e&&e.code||"",m=$("lgMsg");
   const t=c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"":
@@ -907,11 +911,23 @@ async function accAfterOrder(id,T){if(!ACC.user)return;try{
   const o=[{id,created:new Date().toISOString(),total:T.total,qty:T.L.reduce((a,l)=>a+l.c.qty,0)}].concat((ACC.prof&&ACC.prof.orders)||[]).slice(0,60);
   await accSave({name:ACC.prof&&ACC.prof.name||CO.name,phone:CO.phone,phone2:CO.phone2||"",addr:{area:CO.area,district:CO.district,khoroo:String(CO.khoroo||""),aimag:CO.aimag,addr:CO.addr,note:CO.note||""},orders:o})}catch(e){console.warn(e)}}
 function accAddrLine(A){if(!A)return "";return (A.area==="r"?A.aimag+" аймаг":A.district+", "+A.khoroo+"-р хороо")+(A.addr?", "+A.addr:"")}
+function accOrdersHtml(O){return O.length?O.map(o=>'<a class="opt" href="#/order/'+esc(o.id)+'"><span class="d"><b>'+esc(o.id)+'</b><span>'+new Date(o.created).toLocaleDateString("mn-MN")+(o.qty?' · '+o.qty+' бараа':'')+' · <i data-st="'+esc(o.id)+'">…</i></span></span><span class="p">'+money(o.total)+'</span></a>').join(""):'<p class="muted">Захиалга алга. <a href="#/" style="text-decoration:underline">Дэлгүүр хэсэх</a></p>'}
+function accLocal(){
+  const O=store.get("orders",[]),A=(CO.district&&CO.khoroo)||CO.aimag?accAddrLine({area:CO.area,district:CO.district,khoroo:CO.khoroo,aimag:CO.aimag,addr:CO.addr}):"";
+  return '<div class="box"><h3>Миний мэдээлэл</h3><div class="fr"><div class="fld"><label for="a_name">Нэр</label><input id="a_name" value="'+esc(CO.name||"")+'"></div>'+
+      '<div class="fld"><label for="a_phone">Утас</label><input id="a_phone" inputmode="tel" maxlength="8" value="'+esc(CO.phone||"")+'"></div></div>'+
+      '<div class="fld"><label for="a_phone2">Нэмэлт утас</label><input id="a_phone2" inputmode="tel" maxlength="8" value="'+esc(CO.phone2||"")+'"></div>'+
+      '<div class="fld"><label>Хүргэлтийн хаяг</label><div class="small">'+(A?esc(A)+' <a href="javascript:void 0" id="accAddrDel" class="muted" style="text-decoration:underline;margin-left:6px">устгах</a>':'<span class="muted">Захиалга хийхэд хадгалагдаж, дараагийн удаа автоматаар бөглөгдөнө.</span>')+'</div></div>'+
+      '<button class="btn" id="accSave">Хадгалах</button> <span class="muted small" id="accMsg"></span></div>'+
+    '<div class="box"><h3>Миний захиалгууд</h3>'+accOrdersHtml(O)+'<div style="margin-top:10px"><a href="#/track" class="muted small" style="text-decoration:underline">Захиалгын дугаараар шалгах</a></div></div>'+
+    '<a class="opt" href="#/saved"><span class="d"><b>♡ Хадгалсан бараа</b><span>'+SAVED.length+' бараа</span></span><span class="p">→</span></a>';
+}
 function vAccount(){
-  if(!CONFIG.cust)return '<div class="empty">Бүртгэл удахгүй нээгдэнэ.</div>';
+  const note='<div class="lgtip"><span>Таны мэдээлэл энэ төхөөрөмж дээр хадгалагдана. Facebook, Google-ээр нэвтрэх удахгүй нээгдэнэ — тэгэхэд хаана ч хадгалагдана.</span></div>';
+  if(!CONFIG.cust)return '<div class="info acc"><h1>Миний бүртгэл</h1>'+note+accLocal()+'</div>';
   if(!ACC.ready){loadCust().catch(()=>{});return '<div class="empty">Ачаалж байна…</div>'}
-  if(!ACC.user)return '<div class="info" style="max-width:440px"><h1>Нэвтрэх / Бүртгүүлэх</h1><p class="muted">Хаяг, утас тань хадгалагдаж, захиалгынхаа түүхийг хаанаас ч харна.</p><div class="box">'+loginHtml()+'</div></div>';
-  const P=ACC.prof||{},u=ACC.user,O=P.orders||[],ini=(P.name||u.displayName||u.email||"?").trim().charAt(0).toUpperCase();
+  if(!ACC.user)return '<div class="info acc"><h1>Миний бүртгэл</h1><div class="box"><h3>Нэвтрэх / Бүртгүүлэх</h3><p class="muted small">Хаяг, утас тань хадгалагдаж, захиалгынхаа түүхийг хаанаас ч харна.</p>'+loginHtml()+'</div>'+accLocal()+'</div>';
+  const P=ACC.prof||{},u=ACC.user,ini=(P.name||u.displayName||u.email||"?").trim().charAt(0).toUpperCase();
   return '<div class="info acc"><div class="acch">'+(u.photoURL?'<img src="'+esc(u.photoURL)+'" alt="" referrerpolicy="no-referrer">':'<span class="av">'+esc(ini)+'</span>')+
     '<div><h1 style="margin:0">'+esc(P.name||u.displayName||"Миний бүртгэл")+'</h1><div class="muted small">'+esc(P.email||u.email||"")+(P.provider?' · '+(P.provider==="facebook"?"Facebook":"Google"):'')+'</div></div>'+
     '<button class="btn ghost" id="accOut" style="margin-left:auto">Гарах</button></div>'+
@@ -920,20 +936,20 @@ function vAccount(){
       '<div class="fld"><label for="a_phone2">Нэмэлт утас</label><input id="a_phone2" inputmode="tel" maxlength="8" value="'+esc(P.phone2||"")+'"></div>'+
       '<div class="fld"><label>Хүргэлтийн хаяг</label><div class="small">'+(P.addr?esc(accAddrLine(P.addr))+' <a href="javascript:void 0" id="accAddrDel" class="muted" style="text-decoration:underline;margin-left:6px">устгах</a>':'<span class="muted">Анхны захиалга хийхэд хадгалагдаж, дараагийн удаа автоматаар бөглөгдөнө.</span>')+'</div></div>'+
       '<button class="btn" id="accSave">Хадгалах</button> <span class="muted small" id="accMsg"></span></div>'+
-    '<div class="box"><h3>Миний захиалгууд</h3>'+(O.length?O.map(o=>'<a class="opt" href="#/order/'+esc(o.id)+'"><span class="d"><b>'+esc(o.id)+'</b><span>'+new Date(o.created).toLocaleDateString("mn-MN")+' · '+(o.qty||"")+' бараа · <i data-st="'+esc(o.id)+'">…</i></span></span><span class="p">'+money(o.total)+'</span></a>').join(""):'<p class="muted">Захиалга алга. <a href="#/" style="text-decoration:underline">Дэлгүүр хэсэх</a></p>')+'</div>'+
+    '<div class="box"><h3>Миний захиалгууд</h3>'+accOrdersHtml((()=>{const m=new Map();(P.orders||[]).concat(store.get("orders",[])).forEach(o=>{if(!m.has(o.id))m.set(o.id,o)});return [...m.values()].sort((a,b)=>String(b.created).localeCompare(String(a.created)))})())+'</div>'+
     '<div class="box"><h3>Бүртгэл устгах</h3><p class="muted small">Таны бүртгэл, хадгалсан хаяг, захиалгын жагсаалт устна. Хийсэн захиалгын мэдээлэл хуулийн дагуу манай системд үлдэнэ.</p><button class="btn ghost" id="accDel">Бүртгэл устгах</button></div></div>';
 }
-const ST_N={new:"Шинэ",paid:"Төлөгдсөн",packing:"Бэлтгэж байна",shipped:"Хүргэлтэд гарсан",done:"Хүргэгдсэн",cancel:"Цуцлагдсан"};
+const ST_N={new:"Хүлээн авсан",paid:"Төлөгдсөн",packing:"Бэлтгэж байна",shipping:"Хүргэлтэд",shipped:"Хүргэлтэд",done:"Хүргэгдсэн",cancel:"Цуцлагдсан"};
 function bindAccount(){
   if($("accOut"))$("accOut").onclick=async()=>{await ACC.fb.auth.signOut();toast("Гарлаа");go("#/")};
   if($("accSave"))$("accSave").onclick=async()=>{const n=$("a_name").value.trim(),p=$("a_phone").value.trim(),p2=$("a_phone2").value.trim(),m=$("accMsg");
     if(p&&!/^[6-9]\d{7}$/.test(p)){m.textContent="8 оронтой утасны дугаар оруулна уу";return}
-    try{await accSave({name:n.slice(0,80),phone:p,phone2:p2});CO.name=n||CO.name;if(p)CO.phone=p;CO.phone2=p2;store.set("co",CO);m.textContent="Хадгаллаа ✓"}catch(e){m.textContent="Хадгалагдсангүй"}};
-  if($("accAddrDel"))$("accAddrDel").onclick=async()=>{await accSave({addr:null});route(true)};
+    try{if(ACC.user)await accSave({name:n.slice(0,80),phone:p,phone2:p2});CO.name=n||CO.name;if(p)CO.phone=p;CO.phone2=p2;store.set("co",CO);m.textContent="Хадгаллаа ✓"}catch(e){m.textContent="Хадгалагдсангүй"}};
+  if($("accAddrDel"))$("accAddrDel").onclick=async()=>{if(ACC.user&&ACC.prof&&ACC.prof.addr)await accSave({addr:null});else{["district","khoroo","aimag","addr","note"].forEach(k=>CO[k]="");store.set("co",CO)}route(true)};
   if($("accDel"))$("accDel").onclick=async()=>{const b=$("accDel");if(!b.dataset.c){b.dataset.c=1;b.textContent="Тийм, бүрмөсөн устгах";b.classList.remove("ghost");return}
     try{await ACC.fb.db.collection("customers").doc(ACC.user.uid).delete();await ACC.user.delete();toast("Бүртгэл устлаа");go("#/")}
     catch(e){if(e&&e.code==="auth/requires-recent-login"){toast("Аюулгүй байдлын үүднээс дахин нэвтэрч байгаад устгана уу");await ACC.fb.auth.signOut();openLogin()}else toast("Устгаж чадсангүй")}};
-  document.querySelectorAll("[data-st]").forEach(async e=>{try{const s=await liveStatus(e.dataset.st);e.textContent=s&&ST_N[s.status]||(s&&s.status)||"—"}catch(x){e.textContent="—"}});
+  document.querySelectorAll("[data-st]").forEach(async e=>{try{let s=await liveStatus(e.dataset.st);if(!s){const o=store.get("orders",[]).find(x=>x.id===e.dataset.st);s=o?{status:o.status}:null}e.textContent=s&&ST_N[s.status]||(s&&s.status)||"—"}catch(x){e.textContent="—"}});
   bindLogin($("app"));
 }
 
@@ -1289,11 +1305,11 @@ async function submitOrder(){
   const id=orderId(), at=new Date().toISOString();
   const order={
     id, created:at, status:"new", source:"web", store:"ON",
-    customer:{name:CO.name.slice(0,80),phone:CO.phone,phone2:CO.phone2||"",area:CO.area==="r"?"r":"ub",
-      district:CO.area==="r"?"":CO.district,khoroo:CO.area==="r"?"":String(CO.khoroo).slice(0,10),aimag:CO.area==="r"?CO.aimag:"",addr:CO.addr.slice(0,300),note:(CO.note||"").slice(0,200)},
-    zone:zone.id, zoneName:zone.n, fee:zone.p, feeAuto:!!Q.known, pay:CO.pay, paid:false,
+    customer:{name:CO.name.slice(0,80),phone:CO.phone,phone2:CO.phone2||"",
+      district:CO.area==="r"?(CO.aimag+" аймаг (орон нутаг)").slice(0,60):CO.district,khoroo:CO.area==="r"?"":String(CO.khoroo).slice(0,10),addr:CO.addr.slice(0,300),
+      note:[Q.known?"":"⚠ Бүс тодруулах (хүснэгтэд байхгүй хороо)",ACC.user?"👤 "+(accProv(ACC.user)==="facebook"?"Facebook":"Google")+(ACC.user.email?" "+ACC.user.email:""):"",CO.note||""].filter(Boolean).join(" · ").slice(0,200)},
+    zone:String(Math.max(0,DATA.ship.zones.indexOf(zone))), zoneName:zone.n, fee:zone.p, pay:CO.pay, paid:false,
     items:T.L.map(l=>({model:l.it.mo||l.it.m,code:l.c.code,name:l.it.n,brand:l.it.b,size:l.size,qty:l.c.qty,price:l.price,base:l.base,sum:l.total,promo:l.promoName||""})),
-    cust:ACC.user?{uid:ACC.user.uid,email:(ACC.user.email||"").slice(0,120),provider:accProv(ACC.user)}:null,
     subtotal:T.sub, voucher:CO.voucher?{code:CO.voucher.toUpperCase().replace(/\s+/g,"").slice(0,40)}:null, total:T.total
   };
   $("coGo").disabled=true;$("coGo").textContent="Илгээж байна…";
@@ -1306,7 +1322,7 @@ async function submitOrder(){
     accAfterOrder(id,T);
     CART=[];CO.voucher="";store.set("co",CO);saveCart();
     go("#/order/"+id);
-  }catch(e){console.error(e);$("coGo").disabled=false;$("coGo").textContent="Захиалах";toast("Илгээгдсэнгүй, дахин оролдоно уу");}
+  }catch(e){console.error(e);$("coGo").disabled=false;$("coGo").textContent="Захиалах";toast("Илгээгдсэнгүй, дахин оролдоно уу"+(e&&e.code?" ("+e.code+")":""));}
 }
 
 /* ------------------------- order / tracking ------------------------- */
@@ -1641,8 +1657,9 @@ loadCatalog().then(()=>{
   $("mnav").querySelectorAll("a").forEach(a=>{const h=a.dataset.r||a.getAttribute("href");if(/^#\/c\//.test(h)&&!has.has(h.slice(4)))a.remove()});
   fixLinks(document);
   try{buildMega()}catch(e){console.warn(e)}
-  drawAcc();if($("bAcc"))$("bAcc").onclick=()=>ACC.user?go("#/account"):openLogin();
-  if(CONFIG.cust){const a=document.createElement("a");a.href="#/account";a.textContent="👤 Миний бүртгэл";$("mnav").appendChild(a);fixLinks($("mnav"));setTimeout(()=>loadCust().catch(e=>console.warn(e)),400)}
+  drawAcc();if($("bAcc"))$("bAcc").onclick=()=>go("#/account");
+  {const a=document.createElement("a");a.href="#/account";a.textContent="👤 Миний бүртгэл";$("mnav").appendChild(a);fixLinks($("mnav"))}
+  if(CONFIG.cust)setTimeout(()=>loadCust().catch(e=>console.warn(e)),400);
   route();drawBadges()});
 </script>
 </body>
