@@ -193,6 +193,28 @@ details ul{padding-left:18px}
 .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--ink)}
 .fld.err input,.fld.err select{border-color:var(--sale)}
 .fld .em{font-size:12px;color:var(--sale);min-height:0}
+#bAcc{position:relative}#bAcc .dot{display:none;position:absolute;right:7px;top:7px;width:8px;height:8px;border-radius:50%;background:#1a9b4b;border:2px solid #fff}#bAcc.in .dot{display:block}
+.lgm{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+.lgb{background:#fff;border-radius:14px;max-width:400px;width:100%;padding:24px 22px 20px;position:relative}
+.lgb h3{font-size:20px}.lgx{position:absolute;right:8px;top:8px}
+.lgbtns{display:flex;flex-direction:column;gap:10px}
+.sbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%}
+.sbtn.fb{background:#1877F2;border-color:#1877F2;color:#fff}.sbtn.gg:hover{background:#f6f6f6}
+.lgbtns .em{color:#c0392b;font-size:13px;min-height:0;text-align:center}
+.lgtip{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#eef4ff;border-radius:10px;padding:11px 14px;margin-bottom:12px;font-size:13.5px}
+.lgtip a{font-weight:700;white-space:nowrap;text-decoration:underline}
+.acc .acch{display:flex;gap:14px;align-items:center;margin:16px 0 18px}
+.acc .acch img,.acc .av{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.acc .av{display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-size:22px;font-weight:700}
+.seg2{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:12px;gap:3px}
+.seg2 label{flex:1;text-align:center;padding:9px 6px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px}
+.seg2 label.on{background:var(--ink);color:#fff}.seg2 input{display:none}
+.shipq{display:flex;gap:12px;align-items:center;border:1px dashed var(--line);border-radius:10px;padding:13px 14px;margin-top:4px;color:var(--ink3);font-size:14px}
+.shipq .d{flex:1;display:flex;flex-direction:column;gap:2px}.shipq .d b{color:var(--ink)}.shipq .d span{font-size:13px}
+.shipq .p{font-weight:700;color:var(--ink);white-space:nowrap}.shipq .ic{font-size:20px}
+.shipq.ok{border-style:solid;border-color:var(--ink);background:#fafafa}
+.shipq.warn{border-style:solid;border-color:#e0a100;background:#fff9e8}
+.fld select:disabled{opacity:.55}
 .opt{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:8px;cursor:pointer}
 .opt.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
 .opt input{accent-color:var(--ink);width:18px;height:18px}
@@ -429,6 +451,7 @@ nav.menu a.hov{border-color:var(--ink)}
         <button class="hic msearch" id="bSearch" aria-label="Хайх"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6.5"/><path d="M14 14l5 5"/></svg></button>
         <a class="hic hdesk" href="#/track" aria-label="Захиалга шалгах" title="Захиалга шалгах"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h11v9H3zM14 9h3l3 3v3h-6"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/></svg></a>
         <a class="hic hdesk" href="#/saved" aria-label="Хадгалсан"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10.5 18s-7-4.3-7-9.3A3.9 3.9 0 0 1 10.5 6a3.9 3.9 0 0 1 7 2.7c0 5-7 9.3-7 9.3z"/></svg><span class="badge hide" id="nSaved">0</span></a>
+        <button class="hic hide" id="bAcc" aria-label="Миний бүртгэл"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="7.5" r="3.6"/><path d="M3.5 18.5c1.2-3.4 3.9-5 7-5s5.8 1.6 7 5"/></svg><i class="dot"></i></button>
         <button class="hic" id="bCart" aria-label="Сагс"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h13l-1 11H5z"/><path d="M7.5 7a3 3 0 0 1 6 0"/></svg><span class="badge hide" id="nCart">0</span></button>
       </div>
     </div>
@@ -487,6 +510,10 @@ nav.menu a.hov{border-color:var(--ink)}
 const CONFIG = {
   // vivi.mn эсвэл GitHub Pages дээр жинхэнэ POS-ын өгөгдөлтэй, бусад газар (урьдчилан харах) жишээ өгөгдөлтэй ажиллана
   firebase: /(^|\.)vivi\.mn$|\.github\.io$/.test(location.hostname) ? {apiKey:"AIzaSyCk8Y3Orec0FPOlB0Nco95Z9DqJFUivElg",authDomain:"vivi-pos-test.firebaseapp.com",projectId:"vivi-pos-test",storageBucket:"vivi-pos-test.firebasestorage.app",messagingSenderId:"578097542957",appId:"1:578097542957:web:c11efc01987985df9e45a4"} : null,
+  /* 25.6: хэрэглэгчийн бүртгэл (Facebook/Google) — ТУСДАА Firebase төслийн тохиргоо. null бол «Нэвтрэх» харагдахгүй. */
+  cust: /(^|\.)vivi\.mn$|\.github\.io$/.test(location.hostname) ? null : null,
+  /* 25.7: сайтад харуулах брэнд. Самбараас meta.brandsOnly ирвэл түүгээр солино (["*"] = бүх брэнд). */
+  brandsOnly: ["SINSAY","RESERVED","MOHITO","CROPP","HOUSE"],
   phone: "7705-1818",
   imgDir: "img/",   // зураг: img/{модель}_1.jpg … _4.jpg (самбарт холбоос оруулаагүй бол)
   // Хүргэлтийн бүс, үнэ — самбарын «Касс, ажилтан → Хүргэлтийн төлбөр»-өөс каталогтой хамт ирнэ. Энэ нь зөвхөн нөөц.
@@ -497,6 +524,26 @@ const CONFIG = {
   ],
   zoneDesc: {"А бүс":"Хотын төв хэсэг","Б бүс":"Хотын захын хорооллууд","Алслагдсан бүс":"Алслагдсан дүүрэг, хороолол"},
   districts: ["Баянгол","Баянзүрх","Сонгинохайрхан","Сүхбаатар","Хан-Уул","Чингэлтэй","Налайх","Багануур","Багахангай"],
+  /* 25.5: хүргэлт — дүүрэг/хороо → бүс → үнэ. Самбараас web_catalog/meta.ship ирвэл түүгээр солино. */
+  ship: {
+    zones: [
+      {id:"A", n:"А бүс", p:8000,  d:"Хотын төв хэсэг"},
+      {id:"B", n:"Б бүс", p:10000, d:"Хотын захын хороо"},
+      {id:"F", n:"Алслагдсан бүс", p:12000, d:"Алслагдсан хороо"},
+      {id:"R", n:"Орон нутаг", p:8000, d:"Бүх аймаг руу унаанд тавьж өгнө"}
+    ],
+    kh: {"Баянгол":34,"Баянзүрх":43,"Сонгинохайрхан":43,"Сүхбаатар":20,"Хан-Уул":25,"Чингэлтэй":24,"Налайх":8,"Багануур":5,"Багахангай":2},
+    map: {
+      "Сонгинохайрхан":{A:[12,13,14,15,16,17,18,29],B:[4,5,6,7,19,23,27,30,31,37,38,43],F:[1,2,3,8,9,10,11,20,21,22,24,25,26,28,32,40,41]},
+      "Хан-Уул":{A:[1,2,3,4,15,17,18,19,20,24],B:[5,6,7,8,9,11,22,23],F:[10,12,13,14,16,21,25]},
+      "Чингэлтэй":{A:[1,2,3,4,5,6,8,9],B:[7,10,11,12,13],F:[14,15,18,21]},
+      "Сүхбаатар":{A:[1,2,3,4,5,6,7,8,10],F:[15,16,17,18,19,20]},
+      "Баянзүрх":{A:[1,2,3,5,6,7,13,14,15,18,22,25,26,41,43]}
+    },
+    aimags: ["Архангай","Баян-Өлгий","Баянхонгор","Булган","Говь-Алтай","Говьсүмбэр","Дархан-Уул","Дорноговь","Дорнод","Дундговь","Завхан","Орхон","Өвөрхангай","Өмнөговь","Сүхбаатар","Сэлэнгэ","Төв","Увс","Ховд","Хөвсгөл","Хэнтий"],
+    rz: "R",   // орон нутгийн бүс
+    unk: "F"   // хүснэгтэд байхгүй хороо → энэ бүсээр тооцож, ажилтан тодруулна
+  },
   bank: {name:"Хаан банк", acc:"—", holder:"Вивекавикториа ХХК"}, // ← данс оруулна
   addr: {dragon:"", niislel:""} // ← салбарын хаяг, цагийн хуваарь оруулна
 };
@@ -758,7 +805,7 @@ function demoCatalog(){
 }
 
 /* ------------------------------ data ------------------------------ */
-const DATA = { items:[], byM:new Map(), mode:"demo", fb:null, promos:[], zones:CONFIG.zones };
+const DATA = { items:[], byM:new Map(), mode:"demo", fb:null, promos:[], zones:CONFIG.zones, ship:null };
 async function loadCatalog(){
   let cat=null;
   if(CONFIG.firebase){
@@ -770,25 +817,124 @@ async function loadCatalog(){
       const docs = await Promise.all(meta.chunks.map(c=>DATA.fb.db.collection("web_catalog").doc(c.id).get()));
       docs.forEach(d=>{ if(d.exists) rows.push(...JSON.parse(d.data().d)) });
       // 24.53: самбарын тохиргоо «Зураггүй барааг харуулахгүй» (meta.imgOnly)
-      cat = {items:meta.imgOnly?rows.filter(x=>x.img&&x.img.length):rows, promos:meta.promos||[], zones:meta.zones||null};
+      cat = {items:brandFilter(meta.imgOnly?rows.filter(x=>x.img&&x.img.length):rows,meta.brandsOnly), promos:meta.promos||[], zones:meta.zones||null, ship:meta.ship||null};
       DATA.mode = "live";
     }catch(e){ console.warn("Каталог татагдсангүй:",e); DATA.err=e; cat={items:[],promos:[],zones:null}; DATA.mode="live"; }
   }
   if(!cat) cat = demoCatalog();
   DATA.items = cat.items.map((x,i)=>Object.assign({t:TONES[i%TONES.length], img:[], sz:[]}, x));
   DATA.promos = cat.promos||[];
-  if(cat.zones && cat.zones.length) DATA.zones = cat.zones.map((z,i)=>({id:String(i), name:z.n, fee:z.p, desc:CONFIG.zoneDesc[z.n]||""}));
+  DATA.ship=shipInit(cat.ship,cat.zones);
+  DATA.zones=DATA.ship.zones.map(z=>({id:z.id,name:z.n,fee:z.p,desc:z.d||""}));
   DATA.items.forEach(x=>{try{classify(x);lppApply(x)}catch(e){}});
   DATA.byM = new Map(DATA.items.map(x=>[x.m,x]));
   $("demoBar").classList.toggle("hide", DATA.mode==="live");
   $("strip").innerHTML = '<span class="hm">Улаанбаатар хотод хүргэлт</span><span class="om">Хүргэлт</span> <b>'+money(Math.min(...DATA.zones.map(z=>z.fee)))+'</b>-өөс<span class="hm"> · 48 цагт</span> · Лавлах <b>'+esc(CONFIG.phone)+'</b>';
 }
+function brandFilter(rows,only){
+  const L=Array.isArray(only)&&only.length?only:CONFIG.brandsOnly;
+  if(!L||!L.length||L.includes("*"))return rows;
+  const S=new Set(L.map(b=>String(b).trim().toUpperCase()));
+  return rows.filter(x=>S.has(String(x.b||"").trim().toUpperCase()));
+}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+let FBS=null;
+function fbScripts(){if(FBS)return FBS;const v="10.12.2",base="https://www.gstatic.com/firebasejs/"+v+"/";
+  FBS=loadScript(base+"firebase-app-compat.js").then(()=>Promise.all([loadScript(base+"firebase-firestore-compat.js"),loadScript(base+"firebase-auth-compat.js")]));return FBS}
+/* ===== 25.6: хэрэглэгчийн бүртгэл — Facebook / Google. Тусдаа Firebase төсөл (CONFIG.cust) — POS-ын өгөгдөлтэй холбогдохгүй ===== */
+const ACC={user:null,prof:null,fb:null,ready:false,busy:false};
+const inApp=()=>/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Line\//i.test(navigator.userAgent||"");
+const accProv=u=>((u&&u.providerData&&u.providerData[0]&&u.providerData[0].providerId)||"").replace(".com","");
+async function loadCust(){
+  if(ACC.fb||!CONFIG.cust)return ACC.fb;
+  await fbScripts();
+  const app=firebase.initializeApp(CONFIG.cust,"vivi-cust");
+  ACC.fb={auth:app.auth(),db:app.firestore()};
+  try{await ACC.fb.auth.getRedirectResult()}catch(e){accErr(e)}
+  ACC.fb.auth.onAuthStateChanged(async u=>{
+    ACC.user=u||null;ACC.prof=null;
+    if(u){try{const ref=ACC.fb.db.collection("customers").doc(u.uid),d=await ref.get();ACC.prof=d.exists?d.data():null;
+      if(!ACC.prof){ACC.prof={name:u.displayName||"",email:u.email||"",phone:"",phone2:"",provider:accProv(u),created:new Date().toISOString(),updated:new Date().toISOString(),addr:null,orders:[]};await ref.set(ACC.prof)}
+      accPrefill()}catch(e){console.warn("profile",e)}}
+    ACC.ready=true;drawAcc();
+    const p=(RT.cur().replace(/^#\//,"").split("/")[0]);if(["account","checkout","track"].includes(p))route(true);
+  });
+  return ACC.fb;
+}
+function accPrefill(){const P=ACC.prof;if(!P)return;let ch=false;
+  [["name",P.name],["phone",P.phone],["phone2",P.phone2]].forEach(([k,v])=>{if(v&&!CO[k]){CO[k]=v;ch=true}});
+  const A=P.addr;if(A&&!CO.addr&&!CO.district&&!CO.aimag){["area","district","khoroo","aimag","addr","note"].forEach(k=>{if(A[k]!=null)CO[k]=String(A[k])});ch=true}
+  if(ch)store.set("co",CO)}
+function drawAcc(){const b=$("bAcc");if(!b)return;b.classList.toggle("hide",!CONFIG.cust);
+  b.classList.toggle("in",!!ACC.user);b.title=ACC.user?(ACC.prof&&ACC.prof.name||ACC.user.displayName||"Миний бүртгэл"):"Нэвтрэх";}
+function accErr(e){const c=e&&e.code||"",m=$("lgMsg");
+  const t=c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"":
+    c==="auth/account-exists-with-different-credential"?"Энэ имэйлээр өөр аргаар (Facebook эсвэл Google) бүртгүүлсэн байна. Тэр аргаараа нэвтэрнэ үү.":
+    c==="auth/unauthorized-domain"?"Энэ хаягаас нэвтрэх тохиргоо хийгдээгүй байна. 7705-1818 руу залгана уу.":
+    c==="auth/operation-not-allowed"?"Энэ нэвтрэх арга түр идэвхгүй байна.":
+    c==="auth/network-request-failed"?"Интернэт холболтоо шалгана уу.":c?"Нэвтэрч чадсангүй ("+c+")":"";
+  if(m)m.textContent=t;else if(t)toast(t)}
+async function accSignIn(kind){
+  if(ACC.busy)return;ACC.busy=true;const m=$("lgMsg");if(m)m.textContent="Нэвтэрч байна…";
+  try{await loadCust();const A=firebase.auth,pv=kind==="fb"?new A.FacebookAuthProvider():new A.GoogleAuthProvider();
+    if(kind==="fb"){try{pv.addScope("email")}catch(e){}}else{try{pv.setCustomParameters({prompt:"select_account"})}catch(e){}}
+    try{await ACC.fb.auth.signInWithPopup(pv)}
+    catch(e){if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(e&&e.code)){await ACC.fb.auth.signInWithRedirect(pv);return}throw e}
+    closeLogin();const u=ACC.fb.auth.currentUser;toast("Тавтай морил"+(u&&u.displayName?", "+u.displayName.split(" ")[0]:"")+"!");
+  }catch(e){accErr(e)}finally{ACC.busy=false}}
+function loginHtml(){
+  return '<div class="lgbtns"><button class="sbtn fb" data-lg="fb"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8z"/></svg>Facebook-ээр үргэлжлүүлэх</button>'+
+    (inApp()?'<div class="note xs">Google-ээр нэвтрэх бол энэ хуудсыг Chrome эсвэл Safari хөтөч дээр нээнэ үү (дээд буланд «⋯» → «Хөтөч дээр нээх»).</div>'
+      :'<button class="sbtn gg" data-lg="gg"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google-ээр үргэлжлүүлэх</button>')+
+    '<div class="em" id="lgMsg"></div>'+
+    '<div class="muted xs" style="text-align:center">Нэг товшилтоор бүртгэл үүснэ. Нууц үг шаардлагагүй. Үргэлжлүүлснээр <a href="#/info/privacy" style="text-decoration:underline">нууцлалын баталгаа</a>-г зөвшөөрнө.</div></div>'}
+function bindLogin(root){(root||document).querySelectorAll("[data-lg]").forEach(b=>b.onclick=()=>accSignIn(b.dataset.lg))}
+function openLogin(){if(!CONFIG.cust)return;closeLogin();loadCust().catch(()=>{});
+  const d=document.createElement("div");d.className="lgm";d.id="lgm";
+  d.innerHTML='<div class="lgb" role="dialog" aria-label="Нэвтрэх"><button class="hic lgx" id="lgX" aria-label="Хаах">✕</button><h3>Нэвтрэх / Бүртгүүлэх</h3>'+
+    '<p class="muted small" style="margin:4px 0 16px">Хаяг, утас тань хадгалагдаж дараагийн захиалга хурдан болно. Захиалгынхаа түүхийг хаанаас ч харна.</p>'+loginHtml()+'</div>';
+  document.body.appendChild(d);fixLinks(d);bindLogin(d);$("lgX").onclick=closeLogin;d.onclick=e=>{if(e.target===d)closeLogin()};
+  d.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeLogin))}
+function closeLogin(){const d=$("lgm");if(d)d.remove()}
+async function accSave(patch){if(!ACC.user||!ACC.fb)return;ACC.prof=Object.assign({},ACC.prof||{},patch,{updated:new Date().toISOString()});
+  await ACC.fb.db.collection("customers").doc(ACC.user.uid).set(ACC.prof,{merge:true})}
+async function accAfterOrder(id,T){if(!ACC.user)return;try{
+  const o=[{id,created:new Date().toISOString(),total:T.total,qty:T.L.reduce((a,l)=>a+l.c.qty,0)}].concat((ACC.prof&&ACC.prof.orders)||[]).slice(0,60);
+  await accSave({name:ACC.prof&&ACC.prof.name||CO.name,phone:CO.phone,phone2:CO.phone2||"",addr:{area:CO.area,district:CO.district,khoroo:String(CO.khoroo||""),aimag:CO.aimag,addr:CO.addr,note:CO.note||""},orders:o})}catch(e){console.warn(e)}}
+function accAddrLine(A){if(!A)return "";return (A.area==="r"?A.aimag+" аймаг":A.district+", "+A.khoroo+"-р хороо")+(A.addr?", "+A.addr:"")}
+function vAccount(){
+  if(!CONFIG.cust)return '<div class="empty">Бүртгэл удахгүй нээгдэнэ.</div>';
+  if(!ACC.ready){loadCust().catch(()=>{});return '<div class="empty">Ачаалж байна…</div>'}
+  if(!ACC.user)return '<div class="info" style="max-width:440px"><h1>Нэвтрэх / Бүртгүүлэх</h1><p class="muted">Хаяг, утас тань хадгалагдаж, захиалгынхаа түүхийг хаанаас ч харна.</p><div class="box">'+loginHtml()+'</div></div>';
+  const P=ACC.prof||{},u=ACC.user,O=P.orders||[],ini=(P.name||u.displayName||u.email||"?").trim().charAt(0).toUpperCase();
+  return '<div class="info acc"><div class="acch">'+(u.photoURL?'<img src="'+esc(u.photoURL)+'" alt="" referrerpolicy="no-referrer">':'<span class="av">'+esc(ini)+'</span>')+
+    '<div><h1 style="margin:0">'+esc(P.name||u.displayName||"Миний бүртгэл")+'</h1><div class="muted small">'+esc(P.email||u.email||"")+(P.provider?' · '+(P.provider==="facebook"?"Facebook":"Google"):'')+'</div></div>'+
+    '<button class="btn ghost" id="accOut" style="margin-left:auto">Гарах</button></div>'+
+    '<div class="box"><h3>Миний мэдээлэл</h3><div class="fr"><div class="fld"><label for="a_name">Нэр</label><input id="a_name" value="'+esc(P.name||"")+'"></div>'+
+      '<div class="fld"><label for="a_phone">Утас</label><input id="a_phone" inputmode="tel" maxlength="8" value="'+esc(P.phone||"")+'"></div></div>'+
+      '<div class="fld"><label for="a_phone2">Нэмэлт утас</label><input id="a_phone2" inputmode="tel" maxlength="8" value="'+esc(P.phone2||"")+'"></div>'+
+      '<div class="fld"><label>Хүргэлтийн хаяг</label><div class="small">'+(P.addr?esc(accAddrLine(P.addr))+' <a href="javascript:void 0" id="accAddrDel" class="muted" style="text-decoration:underline;margin-left:6px">устгах</a>':'<span class="muted">Анхны захиалга хийхэд хадгалагдаж, дараагийн удаа автоматаар бөглөгдөнө.</span>')+'</div></div>'+
+      '<button class="btn" id="accSave">Хадгалах</button> <span class="muted small" id="accMsg"></span></div>'+
+    '<div class="box"><h3>Миний захиалгууд</h3>'+(O.length?O.map(o=>'<a class="opt" href="#/order/'+esc(o.id)+'"><span class="d"><b>'+esc(o.id)+'</b><span>'+new Date(o.created).toLocaleDateString("mn-MN")+' · '+(o.qty||"")+' бараа · <i data-st="'+esc(o.id)+'">…</i></span></span><span class="p">'+money(o.total)+'</span></a>').join(""):'<p class="muted">Захиалга алга. <a href="#/" style="text-decoration:underline">Дэлгүүр хэсэх</a></p>')+'</div>'+
+    '<div class="box"><h3>Бүртгэл устгах</h3><p class="muted small">Таны бүртгэл, хадгалсан хаяг, захиалгын жагсаалт устна. Хийсэн захиалгын мэдээлэл хуулийн дагуу манай системд үлдэнэ.</p><button class="btn ghost" id="accDel">Бүртгэл устгах</button></div></div>';
+}
+const ST_N={new:"Шинэ",paid:"Төлөгдсөн",packing:"Бэлтгэж байна",shipped:"Хүргэлтэд гарсан",done:"Хүргэгдсэн",cancel:"Цуцлагдсан"};
+function bindAccount(){
+  if($("accOut"))$("accOut").onclick=async()=>{await ACC.fb.auth.signOut();toast("Гарлаа");go("#/")};
+  if($("accSave"))$("accSave").onclick=async()=>{const n=$("a_name").value.trim(),p=$("a_phone").value.trim(),p2=$("a_phone2").value.trim(),m=$("accMsg");
+    if(p&&!/^[6-9]\d{7}$/.test(p)){m.textContent="8 оронтой утасны дугаар оруулна уу";return}
+    try{await accSave({name:n.slice(0,80),phone:p,phone2:p2});CO.name=n||CO.name;if(p)CO.phone=p;CO.phone2=p2;store.set("co",CO);m.textContent="Хадгаллаа ✓"}catch(e){m.textContent="Хадгалагдсангүй"}};
+  if($("accAddrDel"))$("accAddrDel").onclick=async()=>{await accSave({addr:null});route(true)};
+  if($("accDel"))$("accDel").onclick=async()=>{const b=$("accDel");if(!b.dataset.c){b.dataset.c=1;b.textContent="Тийм, бүрмөсөн устгах";b.classList.remove("ghost");return}
+    try{await ACC.fb.db.collection("customers").doc(ACC.user.uid).delete();await ACC.user.delete();toast("Бүртгэл устлаа");go("#/")}
+    catch(e){if(e&&e.code==="auth/requires-recent-login"){toast("Аюулгүй байдлын үүднээс дахин нэвтэрч байгаад устгана уу");await ACC.fb.auth.signOut();openLogin()}else toast("Устгаж чадсангүй")}};
+  document.querySelectorAll("[data-st]").forEach(async e=>{try{const s=await liveStatus(e.dataset.st);e.textContent=s&&ST_N[s.status]||(s&&s.status)||"—"}catch(x){e.textContent="—"}});
+  bindLogin($("app"));
+}
+
 async function loadFirebase(){
   if(DATA.fb) return DATA.fb;
-  const v="10.12.2", base="https://www.gstatic.com/firebasejs/"+v+"/";
-  await loadScript(base+"firebase-app-compat.js");
-  await Promise.all([loadScript(base+"firebase-firestore-compat.js"),loadScript(base+"firebase-auth-compat.js")]);
+  await fbScripts();
   const app = firebase.initializeApp(CONFIG.firebase,"vivi-web");
   DATA.fb = {db:app.firestore(), auth:app.auth()};
   try{ await DATA.fb.auth.signInAnonymously() }catch(e){}
@@ -1042,25 +1188,52 @@ function drawCart(){
   document.querySelectorAll("[data-rmc]").forEach(b=>b.onclick=()=>{const l=T.L[+b.dataset.rmc];CART=CART.filter(c=>c!==l.c);saveCart();drawCart()});
 }
 
+/* ---------------------------- 25.5: хүргэлтийн бүс ---------------------------- */
+function shipInit(ms,oldZones){
+  const C=JSON.parse(JSON.stringify(CONFIG.ship));
+  if(ms&&Array.isArray(ms.zones)&&ms.zones.length){
+    const S={zones:ms.zones.filter(z=>z&&z.id&&z.n&&+z.p>=0).map(z=>({id:String(z.id),n:String(z.n),p:+z.p,d:String(z.d||"")})),
+      kh:Object.assign({},C.kh,ms.kh||{}),map:ms.map||{},aimags:Array.isArray(ms.aimags)&&ms.aimags.length?ms.aimags:C.aimags,
+      rz:ms.rz||C.rz,unk:ms.unk||C.unk};
+    if(S.zones.length)return S;
+  }
+  // хуучин хэлбэр meta.zones=[{n,p}] → нэрээр нь үнийг солино
+  if(Array.isArray(oldZones))oldZones.forEach(o=>{const z=C.zones.find(z=>z.n===o.n);if(z&&+o.p>=0)z.p=+o.p});
+  return C;
+}
+const shipZone=id=>DATA.ship.zones.find(z=>z.id===id);
+function shipQuote(){
+  const S=DATA.ship;if(!S)return null;
+  if(CO.area==="r"){if(!CO.aimag)return null;const z=shipZone(S.rz)||S.zones[S.zones.length-1];return {z,known:true}}
+  const k=parseInt(CO.khoroo,10);if(!CO.district||!k)return null;
+  const m=S.map[CO.district]||{};
+  for(const z of S.zones){if(z.id===S.rz)continue;if((m[z.id]||[]).map(Number).includes(k))return {z,known:true}}
+  return {z:shipZone(S.unk)||S.zones[0],known:false};
+}
 /* ---------------------------- checkout ---------------------------- */
-let CO=store.get("co",{name:"",phone:"",phone2:"",district:"",khoroo:"",addr:"",note:"",zone:"0",pay:"qpay",voucher:""});
+let CO=Object.assign({name:"",phone:"",phone2:"",area:"ub",district:"",khoroo:"",aimag:"",addr:"",note:"",pay:"qpay",voucher:""},store.get("co",{}));
 function vCheckout(){
   closeAll();
-  if(!DATA.zones.some(z=>z.id===CO.zone)) CO.zone=DATA.zones[0].id;
-  const T=totals(zoneOf(CO.zone).fee);
+  const Q=shipQuote(),T=totals(Q?Q.z.p:0),S=DATA.ship,nk=S.kh[CO.district]||0;
+  if(CO.district&&+CO.khoroo>nk)CO.khoroo="";
   if(!T.L.length) return '<div class="empty">Таны сагс хоосон байна. <a href="#/" style="text-decoration:underline">Дэлгүүр хэсэх</a></div>';
   const f=(id,lbl,attr)=>'<div class="fld" id="w_'+id+'"><label for="c_'+id+'">'+lbl+'</label><input id="c_'+id+'" value="'+esc(CO[id])+'" '+(attr||"")+'><div class="em"></div></div>';
   return '<div class="crumbs"><a href="#/">Нүүр</a> / Захиалга</div><div class="lh"><h1>Захиалга баталгаажуулах</h1></div>'+
   '<div class="co"><div>'+
+    (CONFIG.cust&&ACC.ready&&!ACC.user?'<div class="lgtip"><span>Нэвтэрвэл хаяг тань хадгалагдаж, дараагийн удаа автоматаар бөглөгдөнө.</span><a href="javascript:void 0" onclick="openLogin()">Нэвтрэх</a></div>':'')+
     '<div class="box"><h3><i>1</i>Хүлээн авагч</h3><div class="fr">'+f("name","Нэр *",'autocomplete="name"')+f("phone","Утасны дугаар *",'inputmode="tel" autocomplete="tel" maxlength="8" placeholder="8 оронтой"')+'</div>'+
       (CO.phone2?f("phone2","Нэмэлт утас",'inputmode="tel" maxlength="8"'):'<a href="javascript:void 0" class="add2" id="addP2">+ Нэмэлт утас нэмэх</a><div id="p2box"></div>')+'</div>'+
-    '<div class="box"><h3><i>2</i>Хүргэлтийн хаяг</h3><div class="fr">'+
-      '<div class="fld" id="w_district"><label for="c_district">Дүүрэг *</label><select id="c_district"><option value="">Сонгох</option>'+CONFIG.districts.map(d=>'<option'+(CO.district===d?' selected':'')+'>'+d+'</option>').join("")+'</select><div class="em"></div></div>'+
-      f("khoroo","Хороо *",'inputmode="numeric" placeholder="жишээ: 3"')+'</div>'+
-      '<div class="fld" id="w_addr"><label for="c_addr">Дэлгэрэнгүй хаяг *</label><textarea id="c_addr" placeholder="Хороолол, байр, орц, давхар, тоот">'+esc(CO.addr)+'</textarea><div class="em"></div></div>'+
-      '<div class="fld"><label for="c_note">Нэмэлт тайлбар</label><input id="c_note" value="'+esc(CO.note)+'" placeholder="Хүргэлтийн цаг, кодтой хаалга г.м."></div>'+
-      '<div class="lbl" style="margin-top:6px"><span>Хүргэлтийн бүс</span><span class="muted" style="font-weight:400">Улаанбаатарт 48 цагт</span></div>'+
-      DATA.zones.map(z=>'<label class="opt'+(CO.zone===z.id?' on':'')+'"><input type="radio" name="zone" value="'+z.id+'"'+(CO.zone===z.id?' checked':'')+'><span class="d"><b>'+esc(z.name)+'</b><span>'+esc(z.desc||"")+'</span></span><span class="p">'+money(z.fee)+'</span></label>').join("")+
+    '<div class="box"><h3><i>2</i>Хүргэлтийн хаяг</h3>'+
+      '<div class="seg2">'+[["ub","Улаанбаатар"],["r","Орон нутаг"]].map(a=>'<label class="'+(CO.area===a[0]?'on':'')+'"><input type="radio" name="area" value="'+a[0]+'"'+(CO.area===a[0]?' checked':'')+'>'+a[1]+'</label>').join("")+'</div>'+
+      (CO.area==="r"
+       ?'<div class="fld" id="w_aimag"><label for="c_aimag">Аймаг *</label><select id="c_aimag"><option value="">Сонгох</option>'+S.aimags.map(a=>'<option'+(CO.aimag===a?' selected':'')+'>'+esc(a)+'</option>').join("")+'</select><div class="em"></div></div>'
+       :'<div class="fr"><div class="fld" id="w_district"><label for="c_district">Дүүрэг *</label><select id="c_district"><option value="">Сонгох</option>'+CONFIG.districts.map(d=>'<option'+(CO.district===d?' selected':'')+'>'+d+'</option>').join("")+'</select><div class="em"></div></div>'+
+        '<div class="fld" id="w_khoroo"><label for="c_khoroo">Хороо *</label><select id="c_khoroo"'+(nk?'':' disabled')+'><option value="">'+(nk?'Сонгох':'Эхлээд дүүрэг')+'</option>'+Array.from({length:nk},(_,i)=>'<option value="'+(i+1)+'"'+(+CO.khoroo===i+1?' selected':'')+'>'+(i+1)+'-р хороо</option>').join("")+'</select><div class="em"></div></div></div>')+
+      '<div class="fld" id="w_addr"><label for="c_addr">'+(CO.area==="r"?'Сум, баг, дэлгэрэнгүй хаяг *':'Дэлгэрэнгүй хаяг *')+'</label><textarea id="c_addr" placeholder="'+(CO.area==="r"?'Сум, баг, гудамж, байр / хүлээн авах газар':'Хороолол, байр, орц, давхар, тоот')+'">'+esc(CO.addr)+'</textarea><div class="em"></div></div>'+
+      '<div class="fld"><label for="c_note">Нэмэлт тайлбар</label><input id="c_note" value="'+esc(CO.note)+'" placeholder="'+(CO.area==="r"?'Унааны мэдээлэл, хүлээн авах хүн г.м.':'Хүргэлтийн цаг, кодтой хаалга г.м.')+'"></div>'+
+      '<div class="shipq'+(Q?(Q.known?' ok':' warn'):'')+'" id="shipq">'+(Q
+        ?'<span class="ic">🚚</span><span class="d"><b>'+esc(Q.z.n)+'</b><span>'+(Q.known?esc(Q.z.d||(CO.area==="r"?"Орон нутаг 3–5 хоногт":"Улаанбаатарт 48 цагт")):'Энэ хорооны бүс манай хүснэгтэд алга. '+esc(Q.z.n)+'-ээр тооцлоо, ажилтан утсаар тодруулна.')+'</span></span><span class="p">'+money(Q.z.p)+'</span>'
+        :'<span class="ic">🚚</span><span class="d"><span>'+(CO.area==="r"?'Аймгаа сонгоход хүргэлтийн үнэ гарна':'Дүүрэг, хороогоо сонгоход хүргэлтийн үнэ автоматаар гарна')+'</span></span>')+'</div>'+
     '</div>'+
     '<div class="box"><h3><i>3</i>Төлбөрийн хэлбэр</h3>'+
       [["qpay","QPay","Банкны апп-аар QR уншуулж төлнө"],["transfer","Дансаар шилжүүлэх","Захиалгын дугаарыг гүйлгээний утгад бичнэ"]].map(p=>'<label class="opt'+(CO.pay===p[0]?' on':'')+'"><input type="radio" name="pay" value="'+p[0]+'"'+(CO.pay===p[0]?' checked':'')+'><span class="d"><b>'+p[1]+'</b><span>'+p[2]+'</span></span></label>').join("")+
@@ -1071,20 +1244,21 @@ function vCheckout(){
     '<div class="fld" style="margin:12px 0 4px"><label for="c_voucher">Бэлгийн карт / ваучерын код (байвал)</label><input id="c_voucher" value="'+esc(CO.voucher||"")+'" placeholder="Код" style="height:40px"></div>'+
     '<div class="muted xs" style="margin-bottom:10px">Ваучерын үлдэгдлийг захиалга баталгаажуулах үед ажилтан шалгаж хасна.</div>'+
     '<div class="sum"><span>Барааны дүн</span><span>'+money(T.sub)+'</span></div>'+
-    '<div class="sum"><span>Хүргэлт</span><span>'+money(T.fee)+'</span></div>'+
+    '<div class="sum"><span>Хүргэлт'+(Q?' <span class="muted xs">('+esc(Q.z.n)+')</span>':'')+'</span><span>'+(Q?money(T.fee):'—')+'</span></div>'+
     '<div class="sum t" style="border-top:1px solid var(--line);margin-top:8px;padding-top:12px"><span>Нийт төлөх</span><span>'+money(T.total)+'</span></div>'+
     (T.saved>0?'<div class="sale small" style="margin-top:6px">Та хямдралаар '+money(T.saved)+' хэмнэлээ</div>':'')+
     '<button class="btn block" id="coGo" style="margin-top:14px">Захиалах</button>'+
     '<div class="muted xs" style="margin-top:10px;text-align:center">«Захиалах» дарснаар <a href="#/info/terms" style="text-decoration:underline">үйлчилгээний нөхцөл</a>-ийг зөвшөөрнө.</div>'+helpHtml()+
   '</div></div></div>';
 }
-const CO_KEYS=["name","phone","phone2","district","khoroo","addr","note","voucher"];
+const CO_KEYS=["name","phone","phone2","district","khoroo","aimag","addr","note","voucher"];
 function bindCheckout(){
   if(!$("coGo")) return;
   if($("addP2"))$("addP2").onclick=()=>{$("addP2").remove();$("p2box").outerHTML='<div class="fld" id="w_phone2"><label for="c_phone2">Нэмэлт утас</label><input id="c_phone2" inputmode="tel" maxlength="8"><div class="em"></div></div>';$("c_phone2").focus()};
   const keep=()=>{CO_KEYS.forEach(k=>{const e=$("c_"+k);if(e)CO[k]=e.value.trim()});store.set("co",CO)};
-  document.querySelectorAll('input[name=zone],input[name=pay]').forEach(r=>r.onchange=()=>{keep();CO[r.name]=r.value;store.set("co",CO);route(true)});
+  document.querySelectorAll('input[name=area],input[name=pay]').forEach(r=>r.onchange=()=>{keep();CO[r.name]=r.value;store.set("co",CO);route(true)});
   document.querySelectorAll(".fld input,.fld select,.fld textarea").forEach(e=>e.onchange=keep);
+  ["c_district","c_khoroo","c_aimag"].forEach(id=>{const e=$(id);if(e)e.onchange=()=>{keep();if(id==="c_district")CO.khoroo="";store.set("co",CO);const y=scrollY;route(true);scrollTo(0,y);const n=$(id==="c_district"?"c_khoroo":id);n&&n.focus()}});
   $("coGo").onclick=submitOrder;
 }
 function orderId(){
@@ -1098,20 +1272,22 @@ async function submitOrder(){
   if(!CO.name) bad.name="Нэрээ оруулна уу";
   if(!/^[6-9]\d{7}$/.test(CO.phone)) bad.phone="8 оронтой утасны дугаар оруулна уу";
   if(CO.phone2&&!/^\d{8}$/.test(CO.phone2)) bad.phone2="8 оронтой дугаар оруулна уу";
-  if(!CO.district) bad.district="Дүүрэг сонгоно уу";
-  if(!CO.khoroo) bad.khoroo="Хороо оруулна уу";
+  if(CO.area==="r"){ if(!CO.aimag) bad.aimag="Аймгаа сонгоно уу" }
+  else{ if(!CO.district) bad.district="Дүүрэг сонгоно уу"; if(!CO.khoroo) bad.khoroo="Хороогоо сонгоно уу" }
   if(CO.addr.length<6) bad.addr="Хаягаа дэлгэрэнгүй бичнэ үү";
   document.querySelectorAll(".fld").forEach(f=>{f.classList.remove("err");const m=f.querySelector(".em");if(m)m.textContent=""});
   Object.entries(bad).forEach(([k,v])=>{const w=$("w_"+k);if(w){w.classList.add("err");w.querySelector(".em").textContent=v}});
   if(Object.keys(bad).length){const w=$("w_"+Object.keys(bad)[0]);w&&w.scrollIntoView({behavior:"smooth",block:"center"});return}
-  const zone=zoneOf(CO.zone), T=totals(zone.fee);
+  const Q=shipQuote(),zone=Q.z,T=totals(zone.p);
   if(T.L.some(l=>l.c.qty>l.avail)){toast("Зарим барааны үлдэгдэл хүрэлцэхгүй байна");openCart();return}
   const id=orderId(), at=new Date().toISOString();
   const order={
     id, created:at, status:"new", source:"web", store:"ON",
-    customer:{name:CO.name.slice(0,80),phone:CO.phone,phone2:CO.phone2||"",district:CO.district,khoroo:CO.khoroo.slice(0,10),addr:CO.addr.slice(0,300),note:(CO.note||"").slice(0,200)},
-    zone:zone.id, zoneName:zone.name, fee:zone.fee, pay:CO.pay, paid:false,
+    customer:{name:CO.name.slice(0,80),phone:CO.phone,phone2:CO.phone2||"",area:CO.area==="r"?"r":"ub",
+      district:CO.area==="r"?"":CO.district,khoroo:CO.area==="r"?"":String(CO.khoroo).slice(0,10),aimag:CO.area==="r"?CO.aimag:"",addr:CO.addr.slice(0,300),note:(CO.note||"").slice(0,200)},
+    zone:zone.id, zoneName:zone.n, fee:zone.p, feeAuto:!!Q.known, pay:CO.pay, paid:false,
     items:T.L.map(l=>({model:l.it.mo||l.it.m,code:l.c.code,name:l.it.n,brand:l.it.b,size:l.size,qty:l.c.qty,price:l.price,base:l.base,sum:l.total,promo:l.promoName||""})),
+    cust:ACC.user?{uid:ACC.user.uid,email:(ACC.user.email||"").slice(0,120),provider:accProv(ACC.user)}:null,
     subtotal:T.sub, voucher:CO.voucher?{code:CO.voucher.toUpperCase().replace(/\s+/g,"").slice(0,40)}:null, total:T.total
   };
   $("coGo").disabled=true;$("coGo").textContent="Илгээж байна…";
@@ -1120,7 +1296,8 @@ async function submitOrder(){
       await DATA.fb.db.collection("web_orders").doc(id).set(order);
       await DATA.fb.db.collection("web_status").doc(id).set({status:"new",updated:at,total:T.total,pay:CO.pay});
     }
-    const mine=store.get("orders",[]);mine.unshift({id,created:at,total:T.total,pay:CO.pay,status:"new",qty:order.items.reduce((a,x)=>a+x.qty,0),phone:CO.phone,name:CO.name,addrLine:CO.district+", "+CO.khoroo+"-р хороо, "+CO.addr,zoneName:zone.name,fee:zone.fee});store.set("orders",mine.slice(0,30));
+    const mine=store.get("orders",[]);mine.unshift({id,created:at,total:T.total,pay:CO.pay,status:"new",qty:order.items.reduce((a,x)=>a+x.qty,0),phone:CO.phone,name:CO.name,addrLine:(CO.area==="r"?CO.aimag+" аймаг, ":CO.district+", "+CO.khoroo+"-р хороо, ")+CO.addr,zoneName:zone.n,fee:zone.p});store.set("orders",mine.slice(0,30));
+    accAfterOrder(id,T);
     CART=[];CO.voucher="";store.set("co",CO);saveCart();
     go("#/order/"+id);
   }catch(e){console.error(e);$("coGo").disabled=false;$("coGo").textContent="Захиалах";toast("Илгээгдсэнгүй, дахин оролдоно уу");}
@@ -1146,6 +1323,7 @@ function vOrder(id){
 async function bindOrder(id){const s=await liveStatus(id);if(s&&$("oSteps"))$("oSteps").innerHTML=stepsHtml(s.status)}
 function vTrack(){
   const mine=store.get("orders",[]);
+  if(ACC.user&&ACC.prof&&(ACC.prof.orders||[]).length){const ids=new Set(mine.map(o=>o.id));ACC.prof.orders.forEach(o=>{if(!ids.has(o.id))mine.push(o)});mine.sort((a,b)=>String(b.created).localeCompare(String(a.created)))}
   return '<div class="info"><h1>Захиалга шалгах</h1><div class="box"><div class="fld"><label>Захиалгын дугаар</label><input id="tId" placeholder="W261119-ABC123"></div><button class="btn" id="tGo">Шалгах</button><div id="tRes" style="margin-top:16px"></div></div>'+
   (mine.length?'<h3>Энэ төхөөрөмжөөс хийсэн захиалга</h3>'+mine.map(o=>'<a class="opt" href="#/order/'+esc(o.id)+'"><span class="d"><b>'+esc(o.id)+'</b><span>'+new Date(o.created).toLocaleDateString("mn-MN")+' · '+o.qty+' бараа</span></span><span class="p">'+money(o.total)+'</span></a>').join(""):'')+'</div>';
 }
@@ -1172,7 +1350,7 @@ const INFO={
   delivery:["Хүргэлт, буцаалтын нөхцөл",
     '<h3>1. Захиалга баталгаажуулах</h3><p>Захиалгын төлбөрийг урьдчилан бүрэн төлснөөр захиалга баталгаажна. Төлбөр 24 цагийн дотор манай дансанд орж ирээгүй бол захиалга цуцлагдана.</p>'+
     '<h3>2. Хүргэлтийн хугацаа</h3><ul><li>Улаанбаатар хотод: захиалга баталгаажсанаас хойш <b>48 цагийн</b> дотор, таны заасан хаягаар.</li><li>Орон нутагт: <b>3–5 хоногийн</b> дотор.</li></ul><p>Барааг мэргэжлийн хүргэлтийн компани хүргэнэ. Барааны жин, овор хэмжээнээс үл хамааран ижил хугацаанд хүргэнэ.</p>'+
-    '<h3>3. Хүргэлтийн төлбөр (Улаанбаатар)</h3><ul>{{ZONES}}</ul><p>Орон нутгийн унааны дайвар болон Монгол шуудангийн хүргэлтийн төлбөрийг захиалагч хариуцна.</p>'+
+    '<h3>3. Хүргэлтийн төлбөр</h3><ul>{{ZONES}}</ul><p>Таны хаяг аль бүсэд хамаарахыг захиалга хийхдээ дүүрэг, хороогоо (орон нутагт аймгаа) сонгоход автоматаар харуулна.</p><p>Орон нутгийн унааны дайвар болон Монгол шуудангийн хүргэлтийн төлбөрийг захиалагч хариуцна.</p>'+
     '<h3>4. Буцаалт, солилт — сэтгэл ханамжийн баталгаа</h3><p>Худалдан авсан бараа тань тохирохгүй бол солих эсвэл буцаах боломжтой:</p><ul><li>Улаанбаатар хотод: бараа хүргэгдсэнээс хойш <b>48 цагийн</b> дотор.</li><li>Орон нутагт: бараа хүргэгдсэнээс хойш <b>168 цагийн (7 хоног)</b> дотор.</li></ul>'+
     '<h3>5. Буцаалт хийхэд анхаарах зүйлс</h3><ul>'+
       '<li>Буцаалт, солилтыг Хан-Уул дүүргийн Food City худалдааны төвийн VIVI салбар дээр хийнэ.</li>'+
@@ -1191,7 +1369,7 @@ const INFO={
     '<h3>5. Хүргэлт, буцаалт</h3><p><a href="#/info/delivery" style="text-decoration:underline">Хүргэлт, буцаалтын нөхцөл</a>-ийг үзнэ үү.</p>'+
     '<h3>6. Холбоо барих</h3><p>Утас: 7705-1818 · И-мэйл: info@vivi.mn</p>'],
   privacy:["Нууцлалын баталгаа",
-    '<h3>1. Цуглуулах мэдээлэл</h3><p>Захиалга өгөхөд таны нэр, утасны дугаар, хүргэлтийн хаяг, захиалгын мэдээллийг авна. Манай сайтад бүртгүүлэх шаардлагагүй. Таны сагс, хадгалсан бараа зөвхөн таны төхөөрөмж дээр хадгалагдана.</p>'+
+    '<h3>1. Цуглуулах мэдээлэл</h3><p>Захиалга өгөхөд таны нэр, утасны дугаар, хүргэлтийн хаяг, захиалгын мэдээллийг авна. Бүртгүүлэхгүйгээр захиалж болно. Таны сагс, хадгалсан бараа таны төхөөрөмж дээр хадгалагдана.</p><h3>Facebook, Google-ээр нэвтрэх</h3><p>Facebook эсвэл Google-ээр нэвтэрвэл бид таны нэр, имэйл хаяг, профайл зургийг авна. Таны нууц үгийг бид хэзээ ч авахгүй, харахгүй. Бүртгэлд таны утас, хүргэлтийн хаяг, захиалгын жагсаалт хадгалагдана.</p><h3>Бүртгэл, мэдээлэл устгах</h3><p>«Миний бүртгэл» хуудасны «Бүртгэл устгах» товчоор бүртгэл, хадгалсан мэдээллээ өөрөө устгана. Эсвэл 7705-1818 утсаар, info@vivi.mn хаягаар хүсэлт илгээвэл 7 хоногийн дотор устгана.</p>'+
     '<h3>2. Ашиглах зорилго</h3><p>Мэдээллийг зөвхөн захиалгыг биелүүлэх, хүргэх, тантай холбогдох, буцаалт хийхэд ашиглана.</p>'+
     '<h3>3. Бусдад түгээхгүй</h3><p>Вивекавикториа ХХК нь хэрэглэгчийн хувийн мэдээллийг гуравдагч этгээдэд ашиглуулахгүй, түгээхгүй, худалдахгүй. Зөвхөн хүргэлт хийхэд шаардлагатай мэдээллийг хүргэлтийн ажилтанд өгнө.</p>'+
     '<h3>4. Хамгаалалт</h3><p>Мэдээллийг хамгаалагдсан системд хадгалж, зөвхөн эрх бүхий ажилтнууд ашиглана.</p>'+
@@ -1385,7 +1563,7 @@ function route(keepFilter){
   LASTR=key;
   let html="";
   const A=DATA.items;
-  if(DATA.err&&!DATA.items.length&&!["info","track","order"].includes(p[0])) html='<div class="empty" style="padding:90px 20px"><h2 style="margin-bottom:8px">Түр хүлээнэ үү</h2>Барааны мэдээллийг ачаалж чадсангүй. Хуудсаа дахин ачаална уу. Лавлах: '+esc(CONFIG.phone)+'</div>';
+  if(DATA.err&&!DATA.items.length&&!["info","track","order","account"].includes(p[0])) html='<div class="empty" style="padding:90px 20px"><h2 style="margin-bottom:8px">Түр хүлээнэ үү</h2>Барааны мэдээллийг ачаалж чадсангүй. Хуудсаа дахин ачаална уу. Лавлах: '+esc(CONFIG.phone)+'</div>';
   else if(!p[0]) html=vHome();
   else if(p[0]==="c"){const view=p[1],seg=p[2]&&p[2]!=="_"?p[2]:"",t=p[3]||"",lb=navLabel(view,seg,t);
     if(!VIEWS[view]) html='<div class="empty">Ангилал олдсонгүй.</div>';
@@ -1404,6 +1582,7 @@ function route(keepFilter){
   else if(p[0]==="checkout") html=vCheckout();
   else if(p[0]==="order") html=vOrder(p[1]);
   else if(p[0]==="track") html=vTrack();
+  else if(p[0]==="account") html=vAccount();
   else if(p[0]==="giftcard") html=vGift();
   else if(p[0]==="info") html=vInfo(p[1]);
   else html='<div class="empty">Хуудас олдсонгүй.</div>';
@@ -1411,7 +1590,7 @@ function route(keepFilter){
   document.querySelectorAll("nav.menu a,.mnav a").forEach(a=>a.classList.toggle("on",(a.dataset.r||a.getAttribute("href"))===h));
   document.querySelectorAll("#bnav a").forEach(a=>a.classList.toggle("on",(a.dataset.r||"")===(h==="#/"?"#/":h)||(h==="#/"&&a.dataset.k==="")));
   try{metaFor(p)}catch(e){}
-  bindList(); if(p[0]==="p") bindProduct(p[1]); if(p[0]==="order") bindOrder(p[1]); bindCheckout(); bindTrack();
+  bindList(); if(p[0]==="p") bindProduct(p[1]); if(p[0]==="order") bindOrder(p[1]); bindCheckout(); bindTrack(); if(p[0]==="account") bindAccount();
   window.scrollTo(0,sy);
 }
 
@@ -1453,6 +1632,8 @@ loadCatalog().then(()=>{
   $("mnav").querySelectorAll("a").forEach(a=>{const h=a.dataset.r||a.getAttribute("href");if(/^#\/c\//.test(h)&&!has.has(h.slice(4)))a.remove()});
   fixLinks(document);
   try{buildMega()}catch(e){console.warn(e)}
+  drawAcc();if($("bAcc"))$("bAcc").onclick=()=>ACC.user?go("#/account"):openLogin();
+  if(CONFIG.cust){const a=document.createElement("a");a.href="#/account";a.textContent="👤 Миний бүртгэл";$("mnav").appendChild(a);fixLinks($("mnav"));setTimeout(()=>loadCust().catch(e=>console.warn(e)),400)}
   route();drawBadges()});
 </script>
 </body>
